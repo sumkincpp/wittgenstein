@@ -34,6 +34,9 @@ The status applies to the claim in its row. A counterexample refutes a universal
 | TLP 3.25 | All valid analyses of a given proposition require the same set of links. | Proved | `Tractatus.unique_requirements` and `Tractatus.same_requirements_suffice` characterize equivalence. |
 | TLP 3.25 | Every proposition admits a positive list analysis. | Unprovable in this fragment | `Tractatus.denial_unavailable` gives a negative proposition with no analysis. |
 | TLP 3.25 | What counts as identity of complete analyses in Wittgenstein’s sense? | Open | Literal and semantic identity yield different answers here. |
+| TLP 3.3 | With two or more objects, full truth conditions fix exactly the references of names used. | Proved | `Tractatus.reference_iff_occurs` allows arbitrary naming keys. |
+| TLP 3.3 | Knowing every arrow’s truth value in one world determines the key. | Unprovable from this evidence | `Tractatus.one_world_fails` swaps two stations without changing any verdict. |
+| TLP 3.3 | Only propositions have sense and only in them do names have meaning. | Open | The model grants names references and assigns truth conditions to whole arrows by construction. |
 | PI-65–67 | Pairwise overlap forces a common trait for two members. | Proved | `Family.two_members` |
 | PI-65–67 | Pairwise overlap forces a common trait for three members. | Unprovable from this assumption | `Family.converse_fails` refutes the implication using three games. |
 | PI-65–67 | Which traits matter to the ordinary concept of a game? | Open | The example fixes its vocabulary in advance. |
@@ -88,6 +91,10 @@ All names live in the `Wittgenstein` namespace.
 | TLP 3.25 | `Tractatus.same_requirements_suffice` | Replacing a valid analysis with a list requiring the same links preserves validity. |
 | TLP 3.25 | `Tractatus.order_counterexample` | Two different lists express two-way service with the identity key. |
 | TLP 3.25 | `Tractatus.denial_unavailable` | The all-links world rules out a positive analysis of a denial. |
+| TLP 3.3 | `Tractatus.agreement_iff_used` | Two keys agree on every included arrow across all worlds exactly when they agree on each name used. |
+| TLP 3.3 | `Tractatus.unused_can_vary` | Two distinct objects permit different assignments to an unused name with no change in truth conditions. |
+| TLP 3.3 | `Tractatus.reference_iff_occurs` | Occurrence characterizes recoverability when the domain has at least two objects. |
+| TLP 3.3 | `Tractatus.one_world_fails` | Identity and exchange agree on all arrow verdicts in the symmetric two-station network. |
 | PI-65–67 | `Family.common_implies_overlap` | One common feature witnesses every pair’s overlap. |
 | PI-65–67 | `Family.two_members` | The single pair of distinct Boolean members exhausts the group. |
 | PI-65–67 | `Family.games_overlap` | Each pair in the example shares a listed trait. |
@@ -121,6 +128,8 @@ All names live in the `Wittgenstein` namespace.
 | PI-293 | `Beetle.same_report` | Changing the first object from 0 to 1 preserves both reports while breaking equality with the second object. |
 
 ## Where the assumptions matter
+
+- **Context.** We compare keys against the same labeled objects in every possible directed network. This assumes much more information than observed truth values. Keys can assign multiple names to one object. If a key had to be a bijection, the last unused name might be forced by elimination. The single-object test in `ContextExamples` shows why the domain size matters.
 
 - **Analysis.** A proposition is a predicate on networks. A candidate is a finite list of positive links interpreted conjunctively under a fixed key. We require agreement in every Boolean network. The empty list is always satisfied. Comparing sets ignores order, repetition and aliases. The proof uses the freedom to choose a network with exactly the listed links. It does not establish uniqueness for arbitrary languages or a procedure for analyzing ordinary speech.
 

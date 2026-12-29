@@ -190,3 +190,22 @@ example : Requires (fun _ : Bool => ()) [(true,false)] =
 
 #print axioms unique_requirements
 end AnalysisExamples
+
+namespace ContextExamples
+open Wittgenstein.Tractatus
+def route : Corpus Nat := fun m => m = (0,1)
+
+example (f g : Nat → Bool) (h : AgreeOn route f g) : f 1 = g 1 :=
+  (agreement_iff_used _ _ _).mp h 1 ⟨(0,1), rfl, Or.inr rfl⟩
+
+example : ∃ f g : Nat → Bool, AgreeOn route f g ∧ f 2 ≠ g 2 := by
+  apply unused_can_vary route 2 _ false true (by decide)
+  simp [Occurs, route]
+
+-- A single possible object forces agreement even without any propositions.
+example (f g : Nat → Unit) : f 2 = g 2 := by
+  cases f 2
+  cases g 2
+  rfl
+#print axioms reference_iff_occurs
+end ContextExamples
