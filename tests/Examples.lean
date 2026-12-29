@@ -99,3 +99,24 @@ example : ¬ Matches (diagram arrow) arrow Bool.not := by
   cases congrFun (directed_unique _ h) false
 #print axioms ambiguous_key
 end Stations
+
+namespace TruthExamples
+open Wittgenstein.Tractatus
+
+example : ∀ w, Accurate (fun _ : Bool => none) w :=
+  (universal_iff_blank _).mpr (fun _ => rfl)
+
+example : ¬ Accurate (fun _ : Unit => some false) (fun _ => true) :=
+  (false_iff_disagreement _ _).mpr ⟨(), false, rfl, by decide⟩
+
+example : ∃ u v, Accurate Lamps.sketch u ∧ ¬ Accurate Lamps.sketch v :=
+  contingent _ ⟨false, true, rfl⟩
+
+-- With no states, a blank picture is also complete.
+example : Complete (fun _ : Empty => none) ∧
+    ∀ w, Accurate (fun _ : Empty => none) w :=
+  ⟨(fun s => nomatch s), (universal_iff_blank _).mpr (fun _ => rfl)⟩
+
+#print axioms no_picture_only_verdict
+#print axioms universal_iff_blank
+end TruthExamples

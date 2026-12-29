@@ -15,6 +15,10 @@ The status applies to the claim in its row. A counterexample refutes a universal
 | TLP 2.13–2.18 | A complete picture fixes which object each sign represents. | Unprovable from completeness alone | `Tractatus.ambiguous_key` exhibits two distinct bijections for one complete picture and one world. |
 | TLP 2.13–2.18 | A single directed edge fixes both endpoints in the two-station example. | Proved | `Tractatus.directed_unique` |
 | TLP 2.18 | Does a shared binary relation capture all logical form? | Open | The model assumes a single relation with two argument places. |
+| TLP 2.21–2.224 | A picture alone settles its actual truth whenever it makes a claim. | Unprovable from its content alone | `Tractatus.no_picture_only_verdict` rules out a uniformly correct test across worlds. |
+| TLP 2.225 | Every picture making a claim can be false. | Proved | `Tractatus.contingent` supplies both verdicts. |
+| TLP 2.225 | Every value of the Lean type Picture can be false. | Unprovable with blank pictures admitted | `Tractatus.universal_iff_blank` and the blank example refute this generalization. |
+| TLP 2.225 | Would Wittgenstein count the blank representation as a picture? | Open | The Lean type admits it by construction. |
 | PI-65–67 | Pairwise overlap forces a common trait for two members. | Proved | `Family.two_members` |
 | PI-65–67 | Pairwise overlap forces a common trait for three members. | Unprovable from this assumption | `Family.converse_fails` refutes the implication using three games. |
 | PI-65–67 | Which traits matter to the ordinary concept of a game? | Open | The example fixes its vocabulary in advance. |
@@ -45,6 +49,11 @@ All names live in the `Wittgenstein` namespace.
 | TLP 2.13–2.18 | `Tractatus.diagram_matches` | The complete diagram of a two-object world fits under the identity key. |
 | TLP 2.13–2.18 | `Tractatus.ambiguous_key` | Both identity and exchange fit the two-way line. |
 | TLP 2.13–2.18 | `Tractatus.directed_unique` | Every matching key for the one-way arrow is the identity. |
+| TLP 2.21–2.222 | `Tractatus.false_iff_disagreement` | Falsity amounts to disagreement on at least one asserted value. |
+| TLP 2.21–2.225 | `Tractatus.contingent` | A fixed picture with content is accurate in one world and inaccurate in another. |
+| TLP 2.223–2.224 | `Tractatus.no_picture_only_verdict` | A predicate of the picture alone cannot track both verdicts. |
+| TLP 2.225 | `Tractatus.universal_iff_blank` | Exactly the pictures omitting every state are accurate in all worlds. |
+| TLP 2.225 | `Tractatus.complete_contingent` | A complete picture is contingent when there is at least one state. |
 | PI-65–67 | `Family.common_implies_overlap` | One common feature witnesses every pair’s overlap. |
 | PI-65–67 | `Family.two_members` | The single pair of distinct Boolean members exhausts the group. |
 | PI-65–67 | `Family.games_overlap` | Each pair in the example shares a listed trait. |
@@ -78,6 +87,8 @@ All names live in the `Wittgenstein` namespace.
 | PI-293 | `Beetle.same_report` | Changing the first object from 0 to 1 preserves both reports while breaking equality with the second object. |
 
 ## Where the assumptions matter
+
+- **Truth.** We interpret truth as agreement with every assertion and model a priori truth here as accuracy in every Boolean world. This is a semantic test. It leaves questions about how people acquire knowledge open. A denial counts as content. The empty state type shows why the completeness result needs a nonempty domain. The language permits partial assignments but has no connectives for expressing tautologies or contradictions.
 
 - **Correspondence.** A key maps signs to objects. Reading a world through a key gives an assignment on ordered sign pairs. Completeness fixes that assignment. Recovering a key is a separate question. The general definitions allow arbitrary functions, and the two distinct keys in the counterexample are both permutations. The directed example proves uniqueness only for that particular world.
 
