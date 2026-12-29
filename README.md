@@ -4,6 +4,8 @@ A pupil writes **0, 2, 4, …, 1000, 1004**. Did they make a mistake?
 
 This project studies that question through Ludwig Wittgenstein’s *Philosophical Investigations* (PI), §§185 and 201–202. The first nine theorems compare two models. In the first, any function matching the examples is admissible. In the second, the exercise requires adding two at each step. The pupil’s answer fits the earlier examples and fails the exercise.
 
+The library contains 17 public theorems across five modules. The diary and memory models extend the discussion to §§258 and 265.
+
 ## Try it
 
 With [Elan](https://github.com/leanprover/elan) installed, run the following commands. The project pins Lean 4.8.0 and uses only Lean’s bundled libraries.
@@ -52,6 +54,14 @@ flowchart TD
     H --> Q
     Q --> N["no_entries_only_test"]
   end
+  subgraph Memory["PI §265 · Memory"]
+    N --> V["no_replay"]
+    V --> W["repeated_recall"]
+    K["CanCheck"] --> V
+    K --> X["check_iff"]
+    K --> Y["faithful_on_marked"]
+    R2 --> Y
+  end
 ```
 
 ## Repository map
@@ -63,6 +73,7 @@ flowchart TD
 | [Interpretation](Wittgenstein/Investigations/Interpretation.lean) | PI-201 · competing interpretations of one record |
 | [Correctness](Wittgenstein/Investigations/Correctness.lean) | PI-202 · endorsement, error and the pupil example |
 | [PrivateLanguage](Wittgenstein/Investigations/PrivateLanguage.lean) | PI-258 · private access and the limits of checking entries |
+| [Memory](Wittgenstein/Investigations/Memory.lean) | PI-265 · what a second source must distinguish |
 | [Research notes](docs/research.md) | Theorem index, assumptions, sources and contribution format |
 | [Continuous integration](.github/workflows/lean.yml) | Build and check examples on pushes and pull requests |
 
@@ -79,6 +90,14 @@ A test that sees only the written entries gets identical input in both cases. It
 
 **Limit of the result.** The model stipulates what the record allows. It leaves open how a diarist could establish that a sensation is the same one as before. Restricting access to a record captures only one sense of privacy.
 
+## Can memory check memory?
+
+In PI §265 Wittgenstein compares checking a recollection with buying several copies of the same newspaper. Consider the two diaries above. Replaying the entries a hundred times gives the same evidence in both cases. Even consulting the record for day 0 leaves the question open. Day 1 is where the records differ.
+
+**When is a perfect check possible?** Lean proves an exact condition. Whenever two cases give the checker identical entries and identical additional evidence, they must agree on whether a mistaken entry exists. A source that accurately reports the record on every marked day suffices. It can omit every unmarked day.
+
+This result concerns a guarantee across all cases. It leaves room for a second recollection to supply fresh information or improve confidence.
+
 ## Further questions
 
-Next, PI §265 asks what a second appeal to memory can contribute to a check. Later topics include family resemblance (PI §65), picture theory (*Tractatus* 2.1) and hinge propositions (*On Certainty* §341).
+PI §270 asks how the practical use of a sign bears on identifying a sensation. Other topics include family resemblance (PI §65), picture theory (*Tractatus* 2.1) and hinge propositions (*On Certainty* §341).

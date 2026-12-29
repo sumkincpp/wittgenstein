@@ -21,6 +21,10 @@ All names live in the `Wittgenstein` namespace.
 | PI-258 | `Diary.record_error_iff` | An error occurs exactly when S appears on a day the comparison record excludes. Omissions do not count. |
 | PI-258 | `Diary.private_pair` | Two owner-only records give different verdicts on the same entries. |
 | PI-258 | `Diary.no_entries_only_test` | No predicate of the entries alone detects errors correctly for every owner-only record. |
+| PI-265 | `Memory.no_replay` | Any source computed solely from the entries leaves the two diary cases indistinguishable. |
+| PI-265 | `Memory.repeated_recall` | The same holds for a whole sequence of such recollections, even when each uses a different transformation. |
+| PI-265 | `Memory.check_iff` | A perfect check exists exactly when identical evidence implies identical error status. |
+| PI-265 | `Memory.faithful_on_marked` | Agreement with the record on marked days suffices to detect mistaken entries. |
 
 ## Where the assumptions matter
 
@@ -28,6 +32,8 @@ All names live in the `Wittgenstein` namespace.
 - **Consistency.** Recording both (1, 2) and (1, 4) makes the record impossible for a function to fit. This explains the existence premise in the infinitude result.
 - **Error.** The model counts accepting a wrong answer. It leaves out failing to recognize a right answer. We supply the standard of addition explicitly. Its authority and social origin remain open.
 - **Privacy.** Reader 0 alone has access. The comparison record may vary independently of the entries. A test given the record as well can use `Diary.record_error_iff`. The proof leaves the reliability of that record unspecified. It makes no claim that a language intelligible only to its speaker is possible or impossible.
+- **Recall.** The replay premise says every recollection depends only on the written entries and its position in the sequence. A remembered timetable with additional content may fall outside this premise. The model assumes no statistical independence.
+- **Perfect checks.** The reverse direction of `Memory.check_iff` defines a verdict by asking whether any owner-only diary with the observed evidence contains an error. When all matching cases agree, this verdict is correct. The proof gives a logical predicate and leaves open whether a person can compute it.
 - **Logical foundations.** There are no project-specific axioms. The example file uses `#print axioms` to distinguish Lean’s logical dependencies from assumptions stated in theorem signatures.
 
 ## Adding an argument

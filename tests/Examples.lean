@@ -21,3 +21,19 @@ example : ¬ (sample 1).canRead 2 := by simp [sample]
 example : ¬ Mistake (sign (sample 1).writes) (sign (sample 1).record) :=
   private_pair.2.2.2.2
 #print axioms no_entries_only_test
+
+open Wittgenstein.Memory
+example : ¬ CanCheck EntryBook.writes := no_replay id
+example : CanCheck (fun d i => d.writes i ∧ d.record i) := by
+  apply faithful_on_marked
+  intro d _ i hi
+  simp [hi]
+
+-- Knowing only the record on day zero misses the discrepancy on day one.
+example : ¬ CanCheck (fun d => d.record 0) := by
+  intro h
+  obtain ⟨ha, hb, hw, err, ok⟩ := private_pair
+  have same : (sample 0).record 0 = (sample 1).record 0 := by simp [sample]
+  exact ok (((check_iff _).mp h _ _ ha hb hw same).mp err)
+
+#print axioms check_iff
