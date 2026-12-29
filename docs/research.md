@@ -1,6 +1,6 @@
 # Research notes
 
-Section numbers refer to Ludwig Wittgenstein, *Philosophical Investigations*, fourth edition, translated by G. E. M. Anscombe, P. M. S. Hacker and Joachim Schulte (Wiley-Blackwell, 2009). The models are our readings of the passages. Lean verifies the implications within each model. Readers can dispute how faithfully the definitions represent the text.
+TLP references use proposition numbers from Ludwig Wittgenstein’s *Tractatus Logico-Philosophicus* (1922). PI section numbers refer to Ludwig Wittgenstein, *Philosophical Investigations*, fourth edition, translated by G. E. M. Anscombe, P. M. S. Hacker and Joachim Schulte (Wiley-Blackwell, 2009). The models are our readings of the passages. Lean verifies the implications within each model. Readers can dispute how faithfully the definitions represent the text.
 
 ## Claim register
 
@@ -8,6 +8,10 @@ The status applies to the claim in its row. A counterexample refutes a universal
 
 | Passage | Proposed inference or question | Status | Evidence |
 | --- | --- | --- | --- |
+| TLP 1–2 | Agreement on all obtaining states fixes the modeled world. | Proved | `Tractatus.same_facts_iff` |
+| TLP 2.1 | An accurate picture determines every state. | Unprovable from accuracy alone | `Tractatus.omission` and the two-lamp example give distinct compatible worlds. |
+| TLP 2.1 | A picture has a unique compatible world exactly when complete. | Proved | `Tractatus.fill_accurate` gives existence and `Tractatus.unique_iff_complete` characterizes uniqueness. |
+| TLP 2.1 | What grounds the correspondence between signs and objects? | Open | The state vocabulary is supplied in advance. |
 | PI-65–67 | Pairwise overlap forces a common trait for two members. | Proved | `Family.two_members` |
 | PI-65–67 | Pairwise overlap forces a common trait for three members. | Unprovable from this assumption | `Family.converse_fails` refutes the implication using three games. |
 | PI-65–67 | Which traits matter to the ordinary concept of a game? | Open | The example fixes its vocabulary in advance. |
@@ -28,6 +32,11 @@ All names live in the `Wittgenstein` namespace.
 
 | Passage | Theorem | Claim and scope |
 | --- | --- | --- |
+| TLP 1–2 | `Tractatus.same_facts_iff` | Two worlds coincide exactly when the same states obtain. |
+| TLP 1.21 | `Tractatus.vary_one` | With decidable state equality, one state can change while all others stay fixed. |
+| TLP 2.1 | `Tractatus.fill_accurate` | Filling every omission with either default preserves all stated values. |
+| TLP 2.1 | `Tractatus.omission` | Opposite defaults produce worlds that disagree on any omitted state. |
+| TLP 2.1 | `Tractatus.unique_iff_complete` | All compatible worlds coincide exactly when no state is omitted. |
 | PI-65–67 | `Family.common_implies_overlap` | One common feature witnesses every pair’s overlap. |
 | PI-65–67 | `Family.two_members` | The single pair of distinct Boolean members exhausts the group. |
 | PI-65–67 | `Family.games_overlap` | Each pair in the example shares a listed trait. |
@@ -61,6 +70,8 @@ All names live in the `Wittgenstein` namespace.
 | PI-293 | `Beetle.same_report` | Changing the first object from 0 to 1 preserves both reports while breaking equality with the second object. |
 
 ## Where the assumptions matter
+
+- **Worlds and pictures.** We model a world as a Boolean assignment over a fixed type of states. This makes extensionality a feature of the representation. All assignments are allowed. A picture assigns true, false or no value to each state, so conflicting assertions about one state cannot occur. These choices explain why every picture has a compatible world. The uniqueness criterion is a consequence of this model, not a quotation from 2.1.
 
 - **Family resemblance.** Every pair must overlap here, a stronger requirement than a chain of similarities. The witness may vary with the pair. A common feature must serve every member at once. The result concerns the specified traits and leaves open other ways of defining games.
 

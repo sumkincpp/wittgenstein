@@ -6,7 +6,7 @@ A pupil writes **0, 2, 4, …, 1000, 1004**. Did they make a mistake?
 
 This project studies that question through Ludwig Wittgenstein’s *Philosophical Investigations* (PI), §§185 and 201–202. The first nine theorems compare two models. In the first, any function matching the examples is admissible. In the second, the exercise requires adding two at each step. The pupil’s answer fits the earlier examples and fails the exercise.
 
-The library contains 31 public theorems across eight modules covering §§65–67, 185, 201–202, 258, 265, 270 and 293.
+The library contains 36 public theorems across ten modules covering *Tractatus Logico-Philosophicus* (TLP) 1–2.1 and PI §§65–67, 185, 201–202, 258, 265, 270 and 293.
 
 ## Proof status
 
@@ -41,6 +41,13 @@ Arrows point from a premise, definition or result to a use of it. The sequence a
 
 ```mermaid
 flowchart TD
+  subgraph TLP["TLP 1–2.1 · Worlds and pictures"]
+    TW["World and Fact"] --> TS["same_facts_iff"]
+    TW --> TV["vary_one"]
+    TP["Picture and Accurate"] --> TF["fill_accurate"]
+    TF --> TO["omission"]
+    TO --> TU["unique_iff_complete"]
+  end
   subgraph Family["PI §§65–67 · Family resemblance"]
     C1["Common and PairwiseOverlap"] --> C2["common_implies_overlap"]
     C1 --> C3["two_members"]
@@ -99,6 +106,8 @@ flowchart TD
 | Path | Role |
 | --- | --- |
 | [Wittgenstein.lean](Wittgenstein.lean) | Import the whole library |
+| [World](Wittgenstein/Tractatus/World.lean) | TLP 1–2 · facts and independent states of affairs |
+| [PictureTheory](Wittgenstein/Tractatus/PictureTheory.lean) | TLP 2.1 · accuracy, omission and completeness |
 | [FamilyResemblance](Wittgenstein/Investigations/FamilyResemblance.lean) | PI-65–67 · shared traits and pairwise overlap |
 | [RuleFollowing](Wittgenstein/Investigations/RuleFollowing.lean) | PI-185 · finite evidence and a universal recurrence |
 | [Interpretation](Wittgenstein/Investigations/Interpretation.lean) | PI-201 · competing interpretations of one record |
@@ -109,6 +118,22 @@ flowchart TD
 | [Beetle](Wittgenstein/Investigations/Beetle.lean) | PI-293 · which judgments can public use settle? |
 | [Research notes](docs/research.md) | Theorem index, assumptions, sources and contribution format |
 | [Continuous integration](.github/workflows/lean.yml) | Build and check examples on pushes and pull requests |
+
+## Can an accurate picture leave something out?
+
+Imagine a room with two independently controlled lamps. A picture shows the desk lamp on and leaves the ceiling outside the frame.
+
+| Desk lamp | Ceiling lamp | Does the picture fit? |
+| --- | --- | --- |
+| On | On | Yes |
+| On | Off | Yes |
+| Off | Either | No |
+
+**Proved** — in this model a picture determines exactly one world if and only if it specifies every state of affairs. For any omitted state, Lean constructs two compatible worlds that disagree about it. Saying nothing about the ceiling lamp differs from showing it switched off.
+
+**Unprovable from accuracy alone** — the picture settles the whole room. The argument assumes all combinations are possible. If one switch always controls both lamps together, seeing the desk lamp can settle the ceiling lamp too.
+
+This is a model of what the picture says. It leaves open how marks in a picture come to represent things in the world.
 
 ## Can a diary check itself?
 
@@ -177,4 +202,4 @@ The race and puzzle share a clock, the puzzle and duel share a board, and the du
 
 ## Further questions
 
-How should we choose which similarities matter in a particular practice? Other topics include picture theory (*Tractatus* 2.1) and hinge propositions (*On Certainty* §341).
+How should we choose which similarities matter in a particular practice? Other topics include the correspondence between picture elements and objects (*Tractatus* 2.13–2.15) and hinge propositions (*On Certainty* §341).

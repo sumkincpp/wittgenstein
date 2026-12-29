@@ -14,4 +14,4 @@ jobs:
       - run: lake env lean tests/Examples.lean
       - name: Reject proof placeholders and custom axioms
         run: |
-          if grep -Enw 'sorry|admit|axiom' Wittgenstein.lean Wittgenstein/Investigations/*.lean tests/*.lean; then exit 1; fi
+          if grep -Enw 'sorry|admit|axiom' Wittgenstein.lean Wittgenstein/*/*.lean tests/*.lean; then exit 1; fi

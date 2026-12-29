@@ -72,3 +72,20 @@ example : Common (fun g : Game => fun t : Option Trait =>
     | some f => playsWith g f) := ⟨none, fun _ => trivial⟩
 
 #print axioms converse_fails
+
+namespace Lamps
+open Wittgenstein.Tractatus
+-- false indexes the desk lamp, true the ceiling lamp.
+def sketch : Picture Bool := fun ceiling => if ceiling then none else some true
+example : Accurate sketch (fun _ => true) := by
+  intro s b h
+  cases s <;> simp [sketch] at h <;> exact h.symm
+example : ¬ Accurate sketch (fun _ => false) := by
+  intro h
+  cases h false true rfl
+example : ¬ Complete sketch := fun h => h true rfl
+example : Complete (fun s : Bool => some s) := by
+  intro s
+  simp
+#print axioms unique_iff_complete
+end Lamps
