@@ -12,6 +12,9 @@ The status applies to the claim in its row. A counterexample refutes a universal
 | TLP 2.1 | An accurate picture determines every state. | Unprovable from accuracy alone | `Tractatus.omission` and the two-lamp example give distinct compatible worlds. |
 | TLP 2.1 | A picture has a unique compatible world exactly when complete. | Proved | `Tractatus.fill_accurate` gives existence and `Tractatus.unique_iff_complete` characterizes uniqueness. |
 | TLP 2.1 | What grounds the correspondence between signs and objects? | Open | The state vocabulary is supplied in advance. |
+| TLP 2.13–2.18 | A complete picture fixes which object each sign represents. | Unprovable from completeness alone | `Tractatus.ambiguous_key` exhibits two distinct bijections for one complete picture and one world. |
+| TLP 2.13–2.18 | A single directed edge fixes both endpoints in the two-station example. | Proved | `Tractatus.directed_unique` |
+| TLP 2.18 | Does a shared binary relation capture all logical form? | Open | The model assumes a single relation with two argument places. |
 | PI-65–67 | Pairwise overlap forces a common trait for two members. | Proved | `Family.two_members` |
 | PI-65–67 | Pairwise overlap forces a common trait for three members. | Unprovable from this assumption | `Family.converse_fails` refutes the implication using three games. |
 | PI-65–67 | Which traits matter to the ordinary concept of a game? | Open | The example fixes its vocabulary in advance. |
@@ -37,6 +40,11 @@ All names live in the `Wittgenstein` namespace.
 | TLP 2.1 | `Tractatus.fill_accurate` | Filling every omission with either default preserves all stated values. |
 | TLP 2.1 | `Tractatus.omission` | Opposite defaults produce worlds that disagree on any omitted state. |
 | TLP 2.1 | `Tractatus.unique_iff_complete` | All compatible worlds coincide exactly when no state is omitted. |
+| TLP 2.13–2.18 | `Tractatus.swap_preserves` | Composing a key with a relation-preserving involution preserves and reflects accuracy, even for partial pictures. |
+| TLP 2.13–2.18 | `Tractatus.complete_agreement` | All matching keys induce the same truth values on sign pairs when the picture is complete. |
+| TLP 2.13–2.18 | `Tractatus.diagram_matches` | The complete diagram of a two-object world fits under the identity key. |
+| TLP 2.13–2.18 | `Tractatus.ambiguous_key` | Both identity and exchange fit the two-way line. |
+| TLP 2.13–2.18 | `Tractatus.directed_unique` | Every matching key for the one-way arrow is the identity. |
 | PI-65–67 | `Family.common_implies_overlap` | One common feature witnesses every pair’s overlap. |
 | PI-65–67 | `Family.two_members` | The single pair of distinct Boolean members exhausts the group. |
 | PI-65–67 | `Family.games_overlap` | Each pair in the example shares a listed trait. |
@@ -70,6 +78,8 @@ All names live in the `Wittgenstein` namespace.
 | PI-293 | `Beetle.same_report` | Changing the first object from 0 to 1 preserves both reports while breaking equality with the second object. |
 
 ## Where the assumptions matter
+
+- **Correspondence.** A key maps signs to objects. Reading a world through a key gives an assignment on ordered sign pairs. Completeness fixes that assignment. Recovering a key is a separate question. The general definitions allow arbitrary functions, and the two distinct keys in the counterexample are both permutations. The directed example proves uniqueness only for that particular world.
 
 - **Worlds and pictures.** We model a world as a Boolean assignment over a fixed type of states. This makes extensionality a feature of the representation. All assignments are allowed. A picture assigns true, false or no value to each state, so conflicting assertions about one state cannot occur. These choices explain why every picture has a compatible world. The uniqueness criterion is a consequence of this model, not a quotation from 2.1.
 

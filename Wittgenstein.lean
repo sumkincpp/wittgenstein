@@ -6,3 +6,4 @@ import Wittgenstein.Investigations.PracticalUse
 import Wittgenstein.Investigations.Beetle
 import Wittgenstein.Investigations.FamilyResemblance
 import Wittgenstein.Tractatus.PictureTheory
+import Wittgenstein.Tractatus.LogicalForm

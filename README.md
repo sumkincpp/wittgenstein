@@ -6,7 +6,7 @@ A pupil writes **0, 2, 4, …, 1000, 1004**. Did they make a mistake?
 
 This project studies that question through Ludwig Wittgenstein’s *Philosophical Investigations* (PI), §§185 and 201–202. The first nine theorems compare two models. In the first, any function matching the examples is admissible. In the second, the exercise requires adding two at each step. The pupil’s answer fits the earlier examples and fails the exercise.
 
-The library contains 36 public theorems across ten modules covering *Tractatus Logico-Philosophicus* (TLP) 1–2.1 and PI §§65–67, 185, 201–202, 258, 265, 270 and 293.
+The library contains 41 public theorems across eleven modules covering *Tractatus Logico-Philosophicus* (TLP) 1–2.18 and PI §§65–67, 185, 201–202, 258, 265, 270 and 293.
 
 ## Proof status
 
@@ -47,6 +47,14 @@ flowchart TD
     TP["Picture and Accurate"] --> TF["fill_accurate"]
     TF --> TO["omission"]
     TO --> TU["unique_iff_complete"]
+  end
+  subgraph Form["TLP 2.13–2.18 · Correspondence"]
+    TU --> CA["complete_agreement"]
+    LF["Matches"] --> SP["swap_preserves"]
+    LF --> DM["diagram_matches"]
+    SP --> AK["ambiguous_key"]
+    DM --> AK
+    LF --> DU["directed_unique"]
   end
   subgraph Family["PI §§65–67 · Family resemblance"]
     C1["Common and PairwiseOverlap"] --> C2["common_implies_overlap"]
@@ -108,6 +116,7 @@ flowchart TD
 | [Wittgenstein.lean](Wittgenstein.lean) | Import the whole library |
 | [World](Wittgenstein/Tractatus/World.lean) | TLP 1–2 · facts and independent states of affairs |
 | [PictureTheory](Wittgenstein/Tractatus/PictureTheory.lean) | TLP 2.1 · accuracy, omission and completeness |
+| [LogicalForm](Wittgenstein/Tractatus/LogicalForm.lean) | TLP 2.13–2.18 · signs, objects and symmetry |
 | [FamilyResemblance](Wittgenstein/Investigations/FamilyResemblance.lean) | PI-65–67 · shared traits and pairwise overlap |
 | [RuleFollowing](Wittgenstein/Investigations/RuleFollowing.lean) | PI-185 · finite evidence and a universal recurrence |
 | [Interpretation](Wittgenstein/Investigations/Interpretation.lean) | PI-201 · competing interpretations of one record |
@@ -134,6 +143,21 @@ Imagine a room with two independently controlled lamps. A picture shows the desk
 **Unprovable from accuracy alone** — the picture settles the whole room. The argument assumes all combinations are possible. If one switch always controls both lamps together, seeing the desk lamp can settle the ceiling lamp too.
 
 This is a model of what the picture says. It leaves open how marks in a picture come to represent things in the world.
+
+## Can a complete map tell us which station is which?
+
+A map has two dots, A and B. The world has two stations, North and South. A **key** assigns a station to each dot. Suppose the map records every direct connection, including absent ones.
+
+| Map | Actual connections | Keys that fit |
+| --- | --- | --- |
+| A ↔ B | North ↔ South | A is North or A is South |
+| A → B | North → South only | A is North and B is South |
+
+In the first row, swapping stations preserves every connection. In the second, swapping stations reverses the only arrow.
+
+**Proved** — any two keys that fit a complete map agree about every connection between dots. **Unprovable from completeness alone** — the keys assign the same station to each dot. The first row supplies a counterexample even when the keys must be bijections.
+
+The model treats a shared two-place relation as one example of logical form. Whether this captures Wittgenstein’s full account remains open.
 
 ## Can a diary check itself?
 
@@ -202,4 +226,4 @@ The race and puzzle share a clock, the puzzle and duel share a board, and the du
 
 ## Further questions
 
-How should we choose which similarities matter in a particular practice? Other topics include the correspondence between picture elements and objects (*Tractatus* 2.13–2.15) and hinge propositions (*On Certainty* §341).
+How should we choose which similarities matter in a particular practice? Other topics include truth and falsity in pictures (*Tractatus* 2.21–2.225) and hinge propositions (*On Certainty* §341).

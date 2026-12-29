@@ -89,3 +89,13 @@ example : Complete (fun s : Bool => some s) := by
   simp
 #print axioms unique_iff_complete
 end Lamps
+
+namespace Stations
+open Wittgenstein.Tractatus
+example : readThrough line id = readThrough line Bool.not :=
+  complete_agreement _ _ ambiguous_key.1 _ _ ambiguous_key.2.1 ambiguous_key.2.2.1
+example : ¬ Matches (diagram arrow) arrow Bool.not := by
+  intro h
+  cases congrFun (directed_unique _ h) false
+#print axioms ambiguous_key
+end Stations
