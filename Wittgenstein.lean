@@ -9,3 +9,4 @@ import Wittgenstein.Tractatus.PictureTheory
 import Wittgenstein.Tractatus.LogicalForm
 import Wittgenstein.Tractatus.Truth
 import Wittgenstein.Tractatus.Thought
+import Wittgenstein.Tractatus.Projection

@@ -6,7 +6,7 @@ A pupil writes **0, 2, 4, …, 1000, 1004**. Did they make a mistake?
 
 This project studies that question through Ludwig Wittgenstein’s *Philosophical Investigations* (PI), §§185 and 201–202. The first nine theorems compare two models. In the first, any function matching the examples is admissible. In the second, the exercise requires adding two at each step. The pupil’s answer fits the earlier examples and fails the exercise.
 
-The library contains 50 public theorems across thirteen modules covering *Tractatus Logico-Philosophicus* (TLP) 1–3.03 and PI §§65–67, 185, 201–202, 258, 265, 270 and 293.
+The library contains 55 public theorems across fourteen modules covering *Tractatus Logico-Philosophicus* (TLP) 1–3.14 and PI §§65–67, 185, 201–202, 258, 265, 270 and 293.
 
 ## Proof status
 
@@ -69,6 +69,15 @@ flowchart TD
     PO --> CE["contradiction_excluded"]
     PO --> TI["thinkable_iff"]
     TI --> TD1["true_thoughts_determine"]
+  end
+  subgraph Projection["TLP 3.1–3.14 · Signs and projection"]
+    TI --> ET["expressed_thinkable"]
+    EX["expressed"] --> ET
+    EX --> PT["projection_truth"]
+    PR["project"] --> EX
+    PR --> STC["same_truth_conditions"]
+    STC --> REV["reversal_iff"]
+    AR["arrow"] --> KC["key_changes_truth"]
   end
   subgraph Family["PI §§65–67 · Family resemblance"]
     C1["Common and PairwiseOverlap"] --> C2["common_implies_overlap"]
@@ -133,6 +142,7 @@ flowchart TD
 | [LogicalForm](Wittgenstein/Tractatus/LogicalForm.lean) | TLP 2.13–2.18 · signs, objects and symmetry |
 | [Truth](Wittgenstein/Tractatus/Truth.lean) | TLP 2.21–2.225 · disagreement and the blank picture |
 | [Thought](Wittgenstein/Tractatus/Thought.lean) | TLP 3–3.03 · possibility and the limits of picturing |
+| [Projection](Wittgenstein/Tractatus/Projection.lean) | TLP 3.1–3.14 · sign order, interpretation and truth conditions |
 | [FamilyResemblance](Wittgenstein/Investigations/FamilyResemblance.lean) | PI-65–67 · shared traits and pairwise overlap |
 | [RuleFollowing](Wittgenstein/Investigations/RuleFollowing.lean) | PI-185 · finite evidence and a universal recurrence |
 | [Interpretation](Wittgenstein/Investigations/Interpretation.lean) | PI-201 · competing interpretations of one record |
@@ -205,6 +215,20 @@ The proof also gives a reading of TLP 3.01. If every thought true in one world i
 
 Whether human thought must take this form remains open. The model lets us write down a contradiction and reason about it.
 
+## When do two signs say the same thing?
+
+Suppose trains run only from North to South. The arrow means a direct service in the indicated direction. A key tells us which station each letter names.
+
+| Written sign | A names | B names | Claim | True here? |
+| --- | --- | --- | --- | --- |
+| A → B | North | South | North → South | Yes |
+| A → B | South | North | South → North | No |
+| B → A | South | North | North → South | Yes |
+
+Changing just the key reverses the claim. Reversing the written order as well restores it. The first and third rows agree in every possible network.
+
+**Proved** — two interpreted signs agree in every modeled world exactly when they pick out the same ordered pair. If they differ, a network containing only the first link distinguishes them. A two-way service can make both directions true today without giving them the same truth conditions.
+
 ## Can a diary check itself?
 
 In PI §258 a diarist writes **S** when a sensation seems to recur. Suppose we check the entries against a separate record that only the diarist can read.
@@ -272,4 +296,4 @@ The race and puzzle share a clock, the puzzle and duel share a board, and the du
 
 ## Further questions
 
-How should we choose which similarities matter in a particular practice? Other topics include the expression of thoughts in signs (*Tractatus* 3.1–3.14) and hinge propositions (*On Certainty* §341).
+How should we choose which similarities matter in a particular practice? Other topics include the analysis of propositions into names (*Tractatus* 3.2–3.203) and hinge propositions (*On Certainty* §341).

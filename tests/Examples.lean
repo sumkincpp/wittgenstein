@@ -136,3 +136,19 @@ example : Thinkable (fun (_ : Unit) b => b = false) :=
   (thinkable_iff _).mpr ⟨⟨(), false, rfl⟩, fun _ => false, fun _ _ h => h.symm⟩
 #print axioms true_thoughts_determine
 end ThoughtExamples
+
+namespace SignExamples
+open Wittgenstein.Tractatus
+-- Swapping both the key and the written order preserves the claim.
+example : ∀ w : World (Bool × Bool), Fact (readThrough w id) (false,true) ↔
+    Fact (readThrough w Bool.not) (true,false) :=
+  (same_truth_conditions _ _ _ _).mpr rfl
+
+-- A two-way line makes both orders true in this world alone.
+example : Fact (readThrough line id) (false,true) ∧
+    Fact (readThrough line id) (true,false) := ⟨rfl, rfl⟩
+example : ¬ (∀ w : World (Bool × Bool), Fact (readThrough w id) (false,true) ↔
+    Fact (readThrough w id) (true,false)) :=
+  fun h => Bool.false_ne_true ((reversal_iff id false true).mp h)
+#print axioms same_truth_conditions
+end SignExamples
