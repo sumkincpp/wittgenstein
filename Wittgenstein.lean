@@ -2,3 +2,4 @@ import Wittgenstein.Investigations.Interpretation
 import Wittgenstein.Investigations.Correctness
 import Wittgenstein.Investigations.PrivateLanguage
 import Wittgenstein.Investigations.Memory
+import Wittgenstein.Investigations.PracticalUse

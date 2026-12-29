@@ -2,6 +2,20 @@
 
 Section numbers refer to Ludwig Wittgenstein, *Philosophical Investigations*, fourth edition, translated by G. E. M. Anscombe, P. M. S. Hacker and Joachim Schulte (Wiley-Blackwell, 2009). The models are our readings of the passages. Lean verifies the implications within each model. Readers can dispute how faithfully the definitions represent the text.
 
+## Claim register
+
+The status applies to the claim in its row. A counterexample refutes a universal implication. When two examples agree on the evidence and disagree on the conclusion, neither verdict follows from that evidence alone. These are results about the models. We make no claim of formal independence from Lean’s foundations.
+
+| Passage | Proposed inference or question | Status | Evidence |
+| --- | --- | --- | --- |
+| PI-185, 201 | A consistent finite record fixes the answer at a fresh input among all natural-number functions. | Unprovable from these assumptions | `interpretations_diverge` supplies conflicting extensions. |
+| PI-202 | Agreement below 1000 ensures agreement at 1000. | Unprovable from these assumptions | `agrees_before_threshold` and `correction_at_1000` give a counterexample. |
+| PI-258 | Owner-only access excludes mistaken entries. | Unprovable from this assumption | `Diary.private_pair` exhibits both outcomes. |
+| PI-265 | Replaying only the entries permits perfect error detection for all owner-only diaries. | Unprovable from these assumptions | `Memory.no_replay` proves the negation for every replay function. |
+| PI-270 | Exact agreement of S and pressure rises settles whether recognition ever failed. | Unprovable from these observations | `PracticalUse.opposite_verdicts` fixes both traces and varies recurrence. |
+| PI-270 | Reliable indication plus recurrence at every rise excludes mistaken recognition. | Proved | `PracticalUse.recognition_of_link` |
+| PI-270 | How could the diarist justify the link between pressure and recurrence? | Open | The model supplies recurrence as a separate predicate. |
+
 ## Theorem index and assumptions
 
 All names live in the `Wittgenstein` namespace.
@@ -25,6 +39,10 @@ All names live in the `Wittgenstein` namespace.
 | PI-265 | `Memory.repeated_recall` | The same holds for a whole sequence of such recollections, even when each uses a different transformation. |
 | PI-265 | `Memory.check_iff` | A perfect check exists exactly when identical evidence implies identical error status. |
 | PI-265 | `Memory.faithful_on_marked` | Agreement with the record on marked days suffices to detect mistaken entries. |
+| PI-270 | `PracticalUse.opposite_verdicts` | Identical entries and rises permit opposite error verdicts even with exact agreement. |
+| PI-270 | `PracticalUse.no_pressure_test` | No test of entries and rises alone always detects errors among reliable indicators. |
+| PI-270 | `PracticalUse.recognition_iff` | Given reliable indication, absence of false recognition is equivalent to recurrence on every marked day with a rise. |
+| PI-270 | `PracticalUse.recognition_of_link` | A rise implying recurrence suffices when every entry indicates a rise. |
 
 ## Where the assumptions matter
 
@@ -37,5 +55,7 @@ All names live in the `Wittgenstein` namespace.
 - **Logical foundations.** There are no project-specific axioms. The example file uses `#print axioms` to distinguish Lean’s logical dependencies from assumptions stated in theorem signatures.
 
 ## Adding an argument
+
+Record the claim and its premises. Mark it proved with a checked theorem, or unprovable from those premises with a checked countermodel or a proof of non-derivability. Mark unresolved claims open.
 
 Use a stable passage identifier such as PI-258. Give the source, question, definitions, premises, theorem and interpretive limit. Include a counterexample to a stronger claim where possible. Add the module to the root imports, check an example in [the test file](../tests/Examples.lean), and update the index and diagram. Keep unfinished arguments in the notes until their proofs compile without placeholders.

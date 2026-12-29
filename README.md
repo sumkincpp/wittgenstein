@@ -4,7 +4,13 @@ A pupil writes **0, 2, 4, …, 1000, 1004**. Did they make a mistake?
 
 This project studies that question through Ludwig Wittgenstein’s *Philosophical Investigations* (PI), §§185 and 201–202. The first nine theorems compare two models. In the first, any function matching the examples is admissible. In the second, the exercise requires adding two at each step. The pupil’s answer fits the earlier examples and fails the exercise.
 
-The library contains 17 public theorems across five modules. The diary and memory models extend the discussion to §§258 and 265.
+The library contains 21 public theorems across six modules covering §§185, 201–202, 258, 265 and 270.
+
+## Proof status
+
+**Proved** means Lean checked the stated theorem. **Unprovable from the stated assumptions** means a checked counterexample satisfies those assumptions while the proposed conclusion fails. **Open** means the project has settled neither direction. An unsuccessful proof attempt alone leaves a question open.
+
+See the [claim register](docs/research.md#claim-register) for the assumptions and witnesses behind each negative result.
 
 ## Try it
 
@@ -62,6 +68,12 @@ flowchart TD
     K --> Y["faithful_on_marked"]
     R2 --> Y
   end
+  subgraph Use["PI §270 · Practical use"]
+    Q --> O["opposite_verdicts"]
+    O --> Z["no_pressure_test"]
+    R2 --> G["recognition_iff"]
+    G --> F2["recognition_of_link"]
+  end
 ```
 
 ## Repository map
@@ -74,6 +86,7 @@ flowchart TD
 | [Correctness](Wittgenstein/Investigations/Correctness.lean) | PI-202 · endorsement, error and the pupil example |
 | [PrivateLanguage](Wittgenstein/Investigations/PrivateLanguage.lean) | PI-258 · private access and the limits of checking entries |
 | [Memory](Wittgenstein/Investigations/Memory.lean) | PI-265 · what a second source must distinguish |
+| [PracticalUse](Wittgenstein/Investigations/PracticalUse.lean) | PI-270 · pressure readings and recognition |
 | [Research notes](docs/research.md) | Theorem index, assumptions, sources and contribution format |
 | [Continuous integration](.github/workflows/lean.yml) | Build and check examples on pushes and pull requests |
 
@@ -98,6 +111,19 @@ In PI §265 Wittgenstein compares checking a recollection with buying several co
 
 This result concerns a guarantee across all cases. It leaves room for a second recollection to supply fresh information or improve confidence.
 
+## Does a useful sign establish recognition?
+
+In PI §270 the diarist finds a practical use for S as an indicator of a rise in blood pressure. Suppose the instrument confirms every entry.
+
+| Case | S written | Pressure rises | Original sensation recurs | Mistaken recognition |
+| --- | --- | --- | --- | --- |
+| A | Days 0 and 1 | Days 0 and 1 | Day 0 only | Day 1 |
+| B | Days 0 and 1 | Days 0 and 1 | Days 0 and 1 | None |
+
+**Unprovable from these observations** — the diarist correctly recognized the original sensation every time. Case A defeats that conclusion. Case B also rules out inferring that the diarist must have made a mistake.
+
+**Proved with an extra premise** — if every rise implies recurrence of the original sensation, every S is correct. The model stipulates recurrence in each case. How someone could establish that premise remains open.
+
 ## Further questions
 
-PI §270 asks how the practical use of a sign bears on identifying a sensation. Other topics include family resemblance (PI §65), picture theory (*Tractatus* 2.1) and hinge propositions (*On Certainty* §341).
+PI §293 asks what role the contents of a private box play in the use of a word. Other topics include family resemblance (PI §65), picture theory (*Tractatus* 2.1) and hinge propositions (*On Certainty* §341).

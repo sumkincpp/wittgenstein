@@ -37,3 +37,15 @@ example : ¬ CanCheck (fun d => d.record 0) := by
   exact ok (((check_iff _).mp h _ _ ha hb hw same).mp err)
 
 #print axioms check_iff
+
+open Wittgenstein.PracticalUse
+example : Reliable (sample 0) (fun i => i ≤ 1) ∧ Error (sample 0) :=
+  ⟨fun _ h => h, private_pair.2.2.2.1⟩
+
+example : ¬ Error (sample 1) :=
+  recognition_of_link _ (fun i => i ≤ 1) (fun _ h => h) (fun _ h => h)
+
+-- An extra rise on day two need not imply recurrence there.
+example : Reliable (sample 1) (fun _ => True) ∧ ¬ (sample 1).record 2 :=
+  ⟨fun _ _ => trivial, by simp [sample]⟩
+#print axioms no_pressure_test
