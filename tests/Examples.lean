@@ -49,3 +49,14 @@ example : ¬ Error (sample 1) :=
 example : Reliable (sample 1) (fun _ => True) ∧ ¬ (sample 1).record 2 :=
   ⟨fun _ _ => trivial, by simp [sample]⟩
 #print axioms no_pressure_test
+
+open Wittgenstein.Beetle
+example : Stable (fun p _ _ => p true 0 = p false 0) :=
+  (public_iff _).mp ⟨fun p => p true 0 = p false 0, fun _ _ _ => Iff.rfl⟩
+
+example : report none (some 3) ≠ report (some 2) (some 3) := by
+  intro h
+  have e := congrArg (fun p : Practice => p false 0) h
+  cases e
+
+#print axioms no_equality_test

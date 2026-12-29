@@ -4,7 +4,7 @@ A pupil writes **0, 2, 4, …, 1000, 1004**. Did they make a mistake?
 
 This project studies that question through Ludwig Wittgenstein’s *Philosophical Investigations* (PI), §§185 and 201–202. The first nine theorems compare two models. In the first, any function matching the examples is admissible. In the second, the exercise requires adding two at each step. The pupil’s answer fits the earlier examples and fails the exercise.
 
-The library contains 21 public theorems across six modules covering §§185, 201–202, 258, 265 and 270.
+The library contains 26 public theorems across seven modules covering §§185, 201–202, 258, 265, 270 and 293.
 
 ## Proof status
 
@@ -74,6 +74,14 @@ flowchart TD
     R2 --> G["recognition_iff"]
     G --> F2["recognition_of_link"]
   end
+  subgraph Boxes["PI §293 · Beetle in a box"]
+    S1["Stable"] --> E1["erase_boxes"]
+    E1 --> P1["public_iff"]
+    P1 --> N1["no_equality_test"]
+    E1 --> N1
+    R1["report"] --> V1["report_reveals"]
+    R1 --> S2["same_report"]
+  end
 ```
 
 ## Repository map
@@ -87,6 +95,7 @@ flowchart TD
 | [PrivateLanguage](Wittgenstein/Investigations/PrivateLanguage.lean) | PI-258 · private access and the limits of checking entries |
 | [Memory](Wittgenstein/Investigations/Memory.lean) | PI-265 · what a second source must distinguish |
 | [PracticalUse](Wittgenstein/Investigations/PracticalUse.lean) | PI-270 · pressure readings and recognition |
+| [Beetle](Wittgenstein/Investigations/Beetle.lean) | PI-293 · which judgments can public use settle? |
 | [Research notes](docs/research.md) | Theorem index, assumptions, sources and contribution format |
 | [Continuous integration](.github/workflows/lean.yml) | Build and check examples on pushes and pull requests |
 
@@ -124,6 +133,21 @@ In PI §270 the diarist finds a practical use for S as an indicator of a rise in
 
 **Proved with an extra premise** — if every rise implies recurrence of the original sensation, every S is correct. The model stipulates recurrence in each case. How someone could establish that premise remains open.
 
+## What can the beetle in the box tell us?
+
+In PI §293 each speaker can look inside their own box. Imagine both speakers saying “beetle” on every occasion. Could an observer tell whether the contents match?
+
+| First box | Second box | Spoken reports | Contents match |
+| --- | --- | --- | --- |
+| Object 0 | Object 0 | Both always say “beetle” | Yes |
+| Object 1 | Object 0 | Both always say “beetle” | No |
+
+**Unprovable from the reports** — the contents match. Even if each speaker says “beetle” exactly when their box contains something, both rows satisfy that convention.
+
+**Proved** — a judgment can be made from the public record alone exactly when replacing either box’s contents leaves the judgment unchanged for a fixed record. The proof constructs a rule by evaluating the judgment with both boxes empty.
+
+The distinction matters. If speakers signal whether their boxes are occupied, emptying one box changes what they say. The theorem holds speech fixed. Whether this captures everything relevant to meaning remains open.
+
 ## Further questions
 
-PI §293 asks what role the contents of a private box play in the use of a word. Other topics include family resemblance (PI §65), picture theory (*Tractatus* 2.1) and hinge propositions (*On Certainty* §341).
+PI §§65–67 ask how examples of a concept can resemble one another without sharing a single defining feature. Other topics include picture theory (*Tractatus* 2.1) and hinge propositions (*On Certainty* §341).

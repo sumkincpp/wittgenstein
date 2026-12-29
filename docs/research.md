@@ -15,6 +15,9 @@ The status applies to the claim in its row. A counterexample refutes a universal
 | PI-270 | Exact agreement of S and pressure rises settles whether recognition ever failed. | Unprovable from these observations | `PracticalUse.opposite_verdicts` fixes both traces and varies recurrence. |
 | PI-270 | Reliable indication plus recurrence at every rise excludes mistaken recognition. | Proved | `PracticalUse.recognition_of_link` |
 | PI-270 | How could the diarist justify the link between pressure and recurrence? | Open | The model supplies recurrence as a separate predicate. |
+| PI-293 | A verdict depends only on public use exactly when either box can be replaced at fixed use without changing it. | Proved | `Beetle.public_iff` |
+| PI-293 | Identical reports establish identical contents, even under truthful occupancy reporting. | Unprovable from these assumptions | `Beetle.same_report` gives equal reports for matching and mismatched boxes. |
+| PI-293 | Does the modeled public record exhaust linguistic meaning? | Open | The model records only use of a word by two speakers. |
 
 ## Theorem index and assumptions
 
@@ -43,8 +46,15 @@ All names live in the `Wittgenstein` namespace.
 | PI-270 | `PracticalUse.no_pressure_test` | No test of entries and rises alone always detects errors among reliable indicators. |
 | PI-270 | `PracticalUse.recognition_iff` | Given reliable indication, absence of false recognition is equivalent to recurrence on every marked day with a rise. |
 | PI-270 | `PracticalUse.recognition_of_link` | A rise implying recurrence suffices when every entry indicates a rise. |
+| PI-293 | `Beetle.erase_boxes` | Two separate replacements reduce a stable verdict to the empty-box case. |
+| PI-293 | `Beetle.public_iff` | Stability is necessary and sufficient for a predicate of the public record to represent the verdict. |
+| PI-293 | `Beetle.no_equality_test` | No rule on unrestricted public records always decides equality of box contents. |
+| PI-293 | `Beetle.report_reveals` | Under the occupancy convention the first speaker’s report reveals whether their box is nonempty. |
+| PI-293 | `Beetle.same_report` | Changing the first object from 0 to 1 preserves both reports while breaking equality with the second object. |
 
 ## Where the assumptions matter
+
+- **Boxes.** A Boolean selects one of two speakers. Each occasion records whether that speaker uses the word. A box is empty or contains an object labeled by a natural number. The general theorem allows every combination of record and contents, including empty boxes with unchanged speech. The reporting example restricts combinations by making speech depend on occupancy. A public rule is a logical predicate, with no requirement that it be computable.
 
 - **Admissible rules.** We allow all total functions on natural numbers. A restricted family can behave differently. For instance, within the family f(n) = n + c, a single observation at zero fixes c.
 - **Consistency.** Recording both (1, 2) and (1, 4) makes the record impossible for a function to fit. This explains the existence premise in the infinitude result.
