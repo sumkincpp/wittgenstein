@@ -6,7 +6,7 @@ A pupil writes **0, 2, 4, …, 1000, 1004**. Did they make a mistake?
 
 This project studies that question through Ludwig Wittgenstein’s *Philosophical Investigations* (PI), §§185 and 201–202. The first nine theorems compare two models. In the first, any function matching the examples is admissible. In the second, the exercise requires adding two at each step. The pupil’s answer fits the earlier examples and fails the exercise.
 
-The library contains 60 public theorems across fifteen modules covering *Tractatus Logico-Philosophicus* (TLP) 1–3.203 and PI §§65–67, 185, 201–202, 258, 265, 270 and 293.
+The library contains 65 public theorems across sixteen modules covering *Tractatus Logico-Philosophicus* (TLP) 1–3.25 and PI §§65–67, 185, 201–202, 258, 265, 270 and 293.
 
 ## Proof status
 
@@ -86,6 +86,14 @@ flowchart TD
     NK["DistinctReferences and NamesAll"] --> ALI["aliases"]
     NK --> UNN["unnamed_object"]
   end
+  subgraph Analysis["TLP 3.25 · Complete analysis"]
+    PR --> RQ["Requires"]
+    RQ --> RI["requirements_iff"]
+    RI --> UR["unique_requirements"]
+    RI --> SR["same_requirements_suffice"]
+    AN["Analyzes"] --> OC["order_counterexample"]
+    AN --> DN["denial_unavailable"]
+  end
   subgraph Family["PI §§65–67 · Family resemblance"]
     C1["Common and PairwiseOverlap"] --> C2["common_implies_overlap"]
     C1 --> C3["two_members"]
@@ -151,6 +159,7 @@ flowchart TD
 | [Thought](Wittgenstein/Tractatus/Thought.lean) | TLP 3–3.03 · possibility and the limits of picturing |
 | [Projection](Wittgenstein/Tractatus/Projection.lean) | TLP 3.1–3.14 · sign order, interpretation and truth conditions |
 | [Names](Wittgenstein/Tractatus/Names.lean) | TLP 3.2–3.203 · substitution, aliases and unnamed objects |
+| [Analysis](Wittgenstein/Tractatus/Analysis.lean) | TLP 3.25 · uniqueness and the limits of positive conjunctions |
 | [FamilyResemblance](Wittgenstein/Investigations/FamilyResemblance.lean) | PI-65–67 · shared traits and pairwise overlap |
 | [RuleFollowing](Wittgenstein/Investigations/RuleFollowing.lean) | PI-185 · finite evidence and a universal recurrence |
 | [Interpretation](Wittgenstein/Investigations/Interpretation.lean) | PI-201 · competing interpretations of one record |
@@ -251,6 +260,21 @@ Lean proves that **coverage** requires every station to have a name. **Recovery*
 
 There is also a test for aliases. Keep the destination fixed and substitute B for A in the departure position. The truth value stays the same in every possible network exactly when A and B name the same station.
 
+## Does a proposition have exactly one complete analysis?
+
+Take “North and South have direct service in both directions.” With A naming North and B naming South, we can write the analysis in two orders.
+
+| Candidate | First requirement | Second requirement |
+| --- | --- | --- |
+| 1 | A → B | B → A |
+| 2 | B → A | A → B |
+
+**Unprovable for literal lists.** The lists differ even with a unique name for each station. Swapping the order of whole claims preserves their conjunction. Reversing a single arrow can change its meaning.
+
+**Proved for sets of required links.** Any two valid analyses require the same links. Imagine a network containing exactly the links on the first list. If the second list demanded an extra link, the two lists would disagree in that network. The same argument works in reverse. Repetitions and aliases also disappear when comparing the required links.
+
+**Existence is separate.** Our lists can only assert that links exist. A network with every link satisfies every such list, so no list can express “There is no direct service from North to South.” This limits the model’s reach. Whether these lists capture Wittgenstein’s idea of complete analysis remains open.
+
 ## Can a diary check itself?
 
 In PI §258 a diarist writes **S** when a sensation seems to recur. Suppose we check the entries against a separate record that only the diarist can read.
@@ -318,4 +342,4 @@ The race and puzzle share a clock, the puzzle and duel share a board, and the du
 
 ## Further questions
 
-How should we choose which similarities matter in a particular practice? Other topics include the uniqueness of complete analysis (*Tractatus* 3.25) and hinge propositions (*On Certainty* §341).
+How should we choose which similarities matter in a particular practice? Other topics include the role of names in propositions (*Tractatus* 3.3) and hinge propositions (*On Certainty* §341).

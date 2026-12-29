@@ -169,3 +169,24 @@ example : ¬ ∃ m, project (fun _ : Unit => false) m = (false,true) := by
 #print axioms recover_pair_iff
 #print axioms express_all_iff
 end NameExamples
+
+namespace AnalysisExamples
+open Wittgenstein.Tractatus
+
+example : ∃ xs ys : List (Bool × Bool), xs ≠ ys ∧ Requires id xs = Requires id ys := by
+  obtain ⟨x, y, ne, hx, hy⟩ := order_counterexample
+  exact ⟨x, y, ne, unique_requirements id x y bothWays hx hy⟩
+
+example : Analyzes id [(false,true),(false,true)]
+    (fun w => Fact w (false,true)) := by
+  intro w
+  simp [Fact, readThrough]
+
+-- Two aliases of the same object give different singleton lists.
+example : Requires (fun _ : Bool => ()) [(true,false)] =
+    Requires (fun _ : Bool => ()) [(false,false)] := by
+  funext _e
+  simp [Requires, project]
+
+#print axioms unique_requirements
+end AnalysisExamples

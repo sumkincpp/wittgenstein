@@ -30,6 +30,10 @@ The status applies to the claim in its row. A counterexample refutes a universal
 | TLP 3.2–3.203 | Distinct references guarantee every object can be named. | Unprovable from distinctness alone | `Tractatus.unnamed_object` leaves one of two objects unnamed. |
 | TLP 3.203 | Substitution at a fixed source position preserves truth in every network exactly for names of the same object. | Proved | `Tractatus.substitution_iff` |
 | TLP 3.2 | Can every proposition be analyzed into simple signs? | Open | The model starts with already analyzed pairs. |
+| TLP 3.25 | Every analyzable proposition has one literal list of links. | Unprovable even with unique names | `Tractatus.order_counterexample` exchanges two distinct conjuncts. |
+| TLP 3.25 | All valid analyses of a given proposition require the same set of links. | Proved | `Tractatus.unique_requirements` and `Tractatus.same_requirements_suffice` characterize equivalence. |
+| TLP 3.25 | Every proposition admits a positive list analysis. | Unprovable in this fragment | `Tractatus.denial_unavailable` gives a negative proposition with no analysis. |
+| TLP 3.25 | What counts as identity of complete analyses in Wittgenstein’s sense? | Open | Literal and semantic identity yield different answers here. |
 | PI-65–67 | Pairwise overlap forces a common trait for two members. | Proved | `Family.two_members` |
 | PI-65–67 | Pairwise overlap forces a common trait for three members. | Unprovable from this assumption | `Family.converse_fails` refutes the implication using three games. |
 | PI-65–67 | Which traits matter to the ordinary concept of a game? | Open | The example fixes its vocabulary in advance. |
@@ -79,6 +83,11 @@ All names live in the `Wittgenstein` namespace.
 | TLP 3.2 | `Tractatus.express_all_iff` | Projection of pairs is surjective exactly when the key is surjective. |
 | TLP 3.203 | `Tractatus.aliases` | Two names can cover one object without distinct references. |
 | TLP 3.203 | `Tractatus.unnamed_object` | One name can leave a second object unnamed without introducing aliases. |
+| TLP 3.25 | `Tractatus.requirements_iff` | Checking every written link amounts to checking all projected requirements. |
+| TLP 3.25 | `Tractatus.unique_requirements` | Each required link is exactly a link forced by the proposition in every satisfying network. |
+| TLP 3.25 | `Tractatus.same_requirements_suffice` | Replacing a valid analysis with a list requiring the same links preserves validity. |
+| TLP 3.25 | `Tractatus.order_counterexample` | Two different lists express two-way service with the identity key. |
+| TLP 3.25 | `Tractatus.denial_unavailable` | The all-links world rules out a positive analysis of a denial. |
 | PI-65–67 | `Family.common_implies_overlap` | One common feature witnesses every pair’s overlap. |
 | PI-65–67 | `Family.two_members` | The single pair of distinct Boolean members exhausts the group. |
 | PI-65–67 | `Family.games_overlap` | Each pair in the example shares a listed trait. |
@@ -112,6 +121,8 @@ All names live in the `Wittgenstein` namespace.
 | PI-293 | `Beetle.same_report` | Changing the first object from 0 to 1 preserves both reports while breaking equality with the second object. |
 
 ## Where the assumptions matter
+
+- **Analysis.** A proposition is a predicate on networks. A candidate is a finite list of positive links interpreted conjunctively under a fixed key. We require agreement in every Boolean network. The empty list is always satisfied. Comparing sets ignores order, repetition and aliases. The proof uses the freedom to choose a network with exactly the listed links. It does not establish uniqueness for arbitrary languages or a procedure for analyzing ordinary speech.
 
 - **Names.** We take each endpoint as a simple sign. A total function supplies one object per name. The model allows repeated names and self-links, so the pair (x, x) can test coverage of x. The two counterexamples test consequences of this minimal assumption. They leave open whether Wittgenstein would admit aliases in a fully analyzed language.
 
