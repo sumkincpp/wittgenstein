@@ -8,6 +8,9 @@ The status applies to the claim in its row. A counterexample refutes a universal
 
 | Passage | Proposed inference or question | Status | Evidence |
 | --- | --- | --- | --- |
+| PI-65–67 | Pairwise overlap forces a common trait for two members. | Proved | `Family.two_members` |
+| PI-65–67 | Pairwise overlap forces a common trait for three members. | Unprovable from this assumption | `Family.converse_fails` refutes the implication using three games. |
+| PI-65–67 | Which traits matter to the ordinary concept of a game? | Open | The example fixes its vocabulary in advance. |
 | PI-185, 201 | A consistent finite record fixes the answer at a fresh input among all natural-number functions. | Unprovable from these assumptions | `interpretations_diverge` supplies conflicting extensions. |
 | PI-202 | Agreement below 1000 ensures agreement at 1000. | Unprovable from these assumptions | `agrees_before_threshold` and `correction_at_1000` give a counterexample. |
 | PI-258 | Owner-only access excludes mistaken entries. | Unprovable from this assumption | `Diary.private_pair` exhibits both outcomes. |
@@ -25,6 +28,11 @@ All names live in the `Wittgenstein` namespace.
 
 | Passage | Theorem | Claim and scope |
 | --- | --- | --- |
+| PI-65–67 | `Family.common_implies_overlap` | One common feature witnesses every pair’s overlap. |
+| PI-65–67 | `Family.two_members` | The single pair of distinct Boolean members exhausts the group. |
+| PI-65–67 | `Family.games_overlap` | Each pair in the example shares a listed trait. |
+| PI-65–67 | `Family.no_common_trait` | Each of the three traits has a counterexample. |
+| PI-65–67 | `Family.converse_fails` | The three games refute the converse of the general implication. |
 | PI-185 | `arbitrary_answer` | Given a fitting function and an unseen input, changing its output there preserves every sample. |
 | PI-185 | `infinitely_many_rules` | A consistent finite list admits a distinct function for each natural number. The proof chooses an input above every recorded one. |
 | PI-185 | `plus_two_unique` | Starting at zero and adding two at every step forces the value at index n to be 2n. |
@@ -53,6 +61,8 @@ All names live in the `Wittgenstein` namespace.
 | PI-293 | `Beetle.same_report` | Changing the first object from 0 to 1 preserves both reports while breaking equality with the second object. |
 
 ## Where the assumptions matter
+
+- **Family resemblance.** Every pair must overlap here, a stronger requirement than a chain of similarities. The witness may vary with the pair. A common feature must serve every member at once. The result concerns the specified traits and leaves open other ways of defining games.
 
 - **Boxes.** A Boolean selects one of two speakers. Each occasion records whether that speaker uses the word. A box is empty or contains an object labeled by a natural number. The general theorem allows every combination of record and contents, including empty boxes with unchanged speech. The reporting example restricts combinations by making speech depend on occupancy. A public rule is a logical predicate, with no requirement that it be computable.
 

@@ -1,10 +1,12 @@
+> **Disclosure** - this project used ChatGPT and was created out of curiosity.
+
 # Wittgenstein in Lean 4
 
 A pupil writes **0, 2, 4, …, 1000, 1004**. Did they make a mistake?
 
 This project studies that question through Ludwig Wittgenstein’s *Philosophical Investigations* (PI), §§185 and 201–202. The first nine theorems compare two models. In the first, any function matching the examples is admissible. In the second, the exercise requires adding two at each step. The pupil’s answer fits the earlier examples and fails the exercise.
 
-The library contains 26 public theorems across seven modules covering §§185, 201–202, 258, 265, 270 and 293.
+The library contains 31 public theorems across eight modules covering §§65–67, 185, 201–202, 258, 265, 270 and 293.
 
 ## Proof status
 
@@ -39,6 +41,14 @@ Arrows point from a premise, definition or result to a use of it. The sequence a
 
 ```mermaid
 flowchart TD
+  subgraph Family["PI §§65–67 · Family resemblance"]
+    C1["Common and PairwiseOverlap"] --> C2["common_implies_overlap"]
+    C1 --> C3["two_members"]
+    G1["playsWith"] --> G2["games_overlap"]
+    G1 --> G3["no_common_trait"]
+    G2 --> G4["converse_fails"]
+    G3 --> G4
+  end
   subgraph R["PI §185 · Sequences"]
     F["Fits · finite observations"] --> A["arbitrary_answer"]
     A --> I["infinitely_many_rules"]
@@ -89,6 +99,7 @@ flowchart TD
 | Path | Role |
 | --- | --- |
 | [Wittgenstein.lean](Wittgenstein.lean) | Import the whole library |
+| [FamilyResemblance](Wittgenstein/Investigations/FamilyResemblance.lean) | PI-65–67 · shared traits and pairwise overlap |
 | [RuleFollowing](Wittgenstein/Investigations/RuleFollowing.lean) | PI-185 · finite evidence and a universal recurrence |
 | [Interpretation](Wittgenstein/Investigations/Interpretation.lean) | PI-201 · competing interpretations of one record |
 | [Correctness](Wittgenstein/Investigations/Correctness.lean) | PI-202 · endorsement, error and the pupil example |
@@ -148,6 +159,22 @@ In PI §293 each speaker can look inside their own box. Imagine both speakers sa
 
 The distinction matters. If speakers signal whether their boxes are occupied, emptying one box changes what they say. The theorem holds speech fixed. Whether this captures everything relevant to meaning remains open.
 
+## What do all games have in common?
+
+In PI §§65–67 Wittgenstein invites us to compare games. Consider three invented games and three traits.
+
+| Game | Timed | Uses a board | Has opponents |
+| --- | :---: | :---: | :---: |
+| Race | Yes | No | Yes |
+| Solo puzzle | Yes | Yes | No |
+| Duel | No | Yes | Yes |
+
+The race and puzzle share a clock, the puzzle and duel share a board, and the duel and race have opponents. Every pair shares something. No column has three yeses.
+
+**Proved** — with two games, a trait shared by the pair covers the whole group. Three games already suffice for that inference to fail.
+
+**Unprovable from pairwise overlap** — one of the listed traits belongs to every game. The choice of traits matters. Adding “has rules” as a fourth trait shared by all three would change the answer.
+
 ## Further questions
 
-PI §§65–67 ask how examples of a concept can resemble one another without sharing a single defining feature. Other topics include picture theory (*Tractatus* 2.1) and hinge propositions (*On Certainty* §341).
+How should we choose which similarities matter in a particular practice? Other topics include picture theory (*Tractatus* 2.1) and hinge propositions (*On Certainty* §341).

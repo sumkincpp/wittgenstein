@@ -4,3 +4,4 @@ import Wittgenstein.Investigations.PrivateLanguage
 import Wittgenstein.Investigations.Memory
 import Wittgenstein.Investigations.PracticalUse
 import Wittgenstein.Investigations.Beetle
+import Wittgenstein.Investigations.FamilyResemblance

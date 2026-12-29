@@ -60,3 +60,15 @@ example : report none (some 3) ≠ report (some 2) (some 3) := by
   cases e
 
 #print axioms no_equality_test
+
+open Wittgenstein.Family
+example : playsWith Game.race Trait.timed ∧ playsWith Game.puzzle Trait.timed :=
+  ⟨trivial, trivial⟩
+
+-- Adding a feature shared by all changes the conclusion.
+example : Common (fun g : Game => fun t : Option Trait =>
+    match t with
+    | none => True
+    | some f => playsWith g f) := ⟨none, fun _ => trivial⟩
+
+#print axioms converse_fails
