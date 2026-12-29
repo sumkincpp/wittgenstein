@@ -6,7 +6,7 @@ A pupil writes **0, 2, 4, …, 1000, 1004**. Did they make a mistake?
 
 This project studies that question through Ludwig Wittgenstein’s *Philosophical Investigations* (PI), §§185 and 201–202. The first nine theorems compare two models. In the first, any function matching the examples is admissible. In the second, the exercise requires adding two at each step. The pupil’s answer fits the earlier examples and fails the exercise.
 
-The library contains 46 public theorems across twelve modules covering *Tractatus Logico-Philosophicus* (TLP) 1–2.225 and PI §§65–67, 185, 201–202, 258, 265, 270 and 293.
+The library contains 50 public theorems across thirteen modules covering *Tractatus Logico-Philosophicus* (TLP) 1–3.03 and PI §§65–67, 185, 201–202, 258, 265, 270 and 293.
 
 ## Proof status
 
@@ -63,6 +63,12 @@ flowchart TD
     CT --> NV["no_picture_only_verdict"]
     CT --> UB["universal_iff_blank"]
     CT --> CC["complete_contingent"]
+  end
+  subgraph Thought["TLP 3–3.03 · Thought"]
+    TF --> PO["thought_possible"]
+    PO --> CE["contradiction_excluded"]
+    PO --> TI["thinkable_iff"]
+    TI --> TD1["true_thoughts_determine"]
   end
   subgraph Family["PI §§65–67 · Family resemblance"]
     C1["Common and PairwiseOverlap"] --> C2["common_implies_overlap"]
@@ -126,6 +132,7 @@ flowchart TD
 | [PictureTheory](Wittgenstein/Tractatus/PictureTheory.lean) | TLP 2.1 · accuracy, omission and completeness |
 | [LogicalForm](Wittgenstein/Tractatus/LogicalForm.lean) | TLP 2.13–2.18 · signs, objects and symmetry |
 | [Truth](Wittgenstein/Tractatus/Truth.lean) | TLP 2.21–2.225 · disagreement and the blank picture |
+| [Thought](Wittgenstein/Tractatus/Thought.lean) | TLP 3–3.03 · possibility and the limits of picturing |
 | [FamilyResemblance](Wittgenstein/Investigations/FamilyResemblance.lean) | PI-65–67 · shared traits and pairwise overlap |
 | [RuleFollowing](Wittgenstein/Investigations/RuleFollowing.lean) | PI-185 · finite evidence and a universal recurrence |
 | [Interpretation](Wittgenstein/Investigations/Interpretation.lean) | PI-201 · competing interpretations of one record |
@@ -181,6 +188,22 @@ Keep the drawing fixed and change the room. A drawing of a lit desk lamp says th
 **Proved** — for every picture making at least one claim, Lean constructs a world that agrees with it and another that disagrees. A test given only the picture receives identical input in both worlds and cannot always give the correct verdict. Even a complete picture can be false.
 
 **The exception** is the blank picture. It fits every world because it makes no claims. Our reading of TLP 2.225 therefore requires a picture to say something. Whether a blank representation counts as a picture in Wittgenstein’s sense remains open.
+
+## What can a single picture express?
+
+For TLP 3–3.03 we model a thought as a nonblank picture that expresses exactly the claims under consideration. A description can contain any combination of claims about a lamp at one instant.
+
+| Description | Fits some world? | Expressible as one modeled thought? |
+| --- | --- | --- |
+| The lamp is off | Yes | Yes |
+| The lamp is both on and off | No | No |
+| No claims | Yes | No |
+
+Lean proves that **a description is expressible exactly when it makes at least one claim and some world satisfies all its claims**. A false thought can still describe a possibility. A contradiction cannot fit a single world in this model.
+
+The proof also gives a reading of TLP 3.01. If every thought true in one world is true in another, the worlds coincide. For each lamp we can form a thought reporting just its actual state. Those reports settle the entire assignment.
+
+Whether human thought must take this form remains open. The model lets us write down a contradiction and reason about it.
 
 ## Can a diary check itself?
 
@@ -249,4 +272,4 @@ The race and puzzle share a clock, the puzzle and duel share a board, and the du
 
 ## Further questions
 
-How should we choose which similarities matter in a particular practice? Other topics include thought as a logical picture (*Tractatus* 3) and hinge propositions (*On Certainty* §341).
+How should we choose which similarities matter in a particular practice? Other topics include the expression of thoughts in signs (*Tractatus* 3.1–3.14) and hinge propositions (*On Certainty* §341).

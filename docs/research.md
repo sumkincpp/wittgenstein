@@ -19,6 +19,10 @@ The status applies to the claim in its row. A counterexample refutes a universal
 | TLP 2.225 | Every picture making a claim can be false. | Proved | `Tractatus.contingent` supplies both verdicts. |
 | TLP 2.225 | Every value of the Lean type Picture can be false. | Unprovable with blank pictures admitted | `Tractatus.universal_iff_blank` and the blank example refute this generalization. |
 | TLP 2.225 | Would Wittgenstein count the blank representation as a picture? | Open | The Lean type admits it by construction. |
+| TLP 3.01 | All true modeled thoughts together determine the world. | Proved | `Tractatus.true_thoughts_determine` uses each state separately. |
+| TLP 3.02 | Every possible description counts as a thought. | Unprovable from possibility alone | The empty description in `ThoughtExamples` fits every world and lacks content. |
+| TLP 3.03 | Opposite claims about one state can be expressed together by a single picture. | Unprovable under single-valued representation | `Tractatus.contradiction_excluded` proves the negation. |
+| TLP 3.03 | Must all human thinking conform to this representation? | Open | The model specifies no cognitive process. |
 | PI-65–67 | Pairwise overlap forces a common trait for two members. | Proved | `Family.two_members` |
 | PI-65–67 | Pairwise overlap forces a common trait for three members. | Unprovable from this assumption | `Family.converse_fails` refutes the implication using three games. |
 | PI-65–67 | Which traits matter to the ordinary concept of a game? | Open | The example fixes its vocabulary in advance. |
@@ -54,6 +58,10 @@ All names live in the `Wittgenstein` namespace.
 | TLP 2.223–2.224 | `Tractatus.no_picture_only_verdict` | A predicate of the picture alone cannot track both verdicts. |
 | TLP 2.225 | `Tractatus.universal_iff_blank` | Exactly the pictures omitting every state are accurate in all worlds. |
 | TLP 2.225 | `Tractatus.complete_contingent` | A complete picture is contingent when there is at least one state. |
+| TLP 3.02 | `Tractatus.thought_possible` | Filling a picture yields a world satisfying all the expressed claims. |
+| TLP 3.03 | `Tractatus.contradiction_excluded` | A state cannot receive both Boolean values in a satisfying world. |
+| TLP 3–3.02 | `Tractatus.thinkable_iff` | For a nonempty satisfiable description, keep the witness world’s values only at mentioned states. |
+| TLP 3.01 | `Tractatus.true_thoughts_determine` | Inclusion of true thoughts forces pointwise equality of worlds. |
 | PI-65–67 | `Family.common_implies_overlap` | One common feature witnesses every pair’s overlap. |
 | PI-65–67 | `Family.two_members` | The single pair of distinct Boolean members exhausts the group. |
 | PI-65–67 | `Family.games_overlap` | Each pair in the example shares a listed trait. |
@@ -87,6 +95,8 @@ All names live in the `Wittgenstein` namespace.
 | PI-293 | `Beetle.same_report` | Changing the first object from 0 to 1 preserves both reports while breaking equality with the second object. |
 
 ## Where the assumptions matter
+
+- **Thought.** A description collects assertions and denials interpreted jointly. Thinkability requires exact representation by one nonblank picture. This excludes empty content by choice and permits arbitrary collections of claims, including infinite ones. The converse construction uses classical logic to distinguish mentioned states. The world determination theorem assumes every individual state can be described.
 
 - **Truth.** We interpret truth as agreement with every assertion and model a priori truth here as accuracy in every Boolean world. This is a semantic test. It leaves questions about how people acquire knowledge open. A denial counts as content. The empty state type shows why the completeness result needs a nonempty domain. The language permits partial assignments but has no connectives for expressing tautologies or contradictions.
 

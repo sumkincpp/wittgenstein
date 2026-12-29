@@ -120,3 +120,19 @@ example : Complete (fun _ : Empty => none) ∧
 #print axioms no_picture_only_verdict
 #print axioms universal_iff_blank
 end TruthExamples
+
+namespace ThoughtExamples
+open Wittgenstein.Tractatus
+example : ¬ Thinkable (fun (_ : Unit) _ => True) :=
+  contradiction_excluded _ () trivial trivial
+example : Possible (fun (_ : Unit) _ => False) ∧
+    ¬ Thinkable (fun (_ : Unit) _ => False) := by
+  refine ⟨⟨fun _ => false, fun _ _ h => h.elim⟩, ?_⟩
+  intro h
+  obtain ⟨_, _, absurdClaim⟩ := ((thinkable_iff _).mp h).1
+  exact absurdClaim
+
+example : Thinkable (fun (_ : Unit) b => b = false) :=
+  (thinkable_iff _).mpr ⟨⟨(), false, rfl⟩, fun _ => false, fun _ _ h => h.symm⟩
+#print axioms true_thoughts_determine
+end ThoughtExamples

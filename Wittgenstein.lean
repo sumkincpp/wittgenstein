@@ -8,3 +8,4 @@ import Wittgenstein.Investigations.FamilyResemblance
 import Wittgenstein.Tractatus.PictureTheory
 import Wittgenstein.Tractatus.LogicalForm
 import Wittgenstein.Tractatus.Truth
+import Wittgenstein.Tractatus.Thought
