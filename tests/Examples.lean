@@ -1,0 +1,16 @@
+import Wittgenstein
+open Wittgenstein
+
+example : learner 998 1000 ↔ addTwo 998 1000 :=
+  agrees_before_threshold 998 1000 (by decide)
+
+example : ¬ addTwo 1000 1004 := correction_at_1000.2.1
+
+example : ∃ g, Fits [(0, 0), (1, 2)] g ∧ g 2 = 42 := by
+  apply (interpretations_diverge [(0, 0), (1, 2)] _ 2 _ 42).1
+  · exact ⟨fun n => 2 * n, by simp [Fits]⟩
+  · simp
+
+#print axioms infinitely_many_rules
+#print axioms plus_two_unique
+#print axioms endorsement_suffices_iff

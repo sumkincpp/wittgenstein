@@ -1,0 +1,17 @@
+name: Lean
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+      - run: lake env lean tests/Examples.lean
+      - name: Reject proof placeholders and custom axioms
+        run: |
+          if grep -Enw 'sorry|admit|axiom' Wittgenstein.lean Wittgenstein/Investigations/*.lean tests/*.lean; then exit 1; fi

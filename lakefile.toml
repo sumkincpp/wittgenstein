@@ -1,0 +1,5 @@
+name = "wittgenstein"
+defaultTargets = ["Wittgenstein"]
+
+[[lean_lib]]
+name = "Wittgenstein"
