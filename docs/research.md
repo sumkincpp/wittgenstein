@@ -26,6 +26,10 @@ The status applies to the claim in its row. A counterexample refutes a universal
 | TLP 3.11–3.12 | The visible sign alone determines truth in a fixed world. | Unprovable without fixing the key | `Tractatus.key_changes_truth` changes the key while keeping the sign and world fixed. |
 | TLP 3.13–3.14 | Equal truth conditions require the same projected ordered pair. | Proved | `Tractatus.same_truth_conditions` constructs a separating world. |
 | TLP 3.14 | Does this account of arrangement extend to all propositional signs? | Open | Only positive assertions of one directed link are modeled. |
+| TLP 3.2–3.203 | Naming every object guarantees unique recovery of the written pair. | Unprovable from coverage alone | `Tractatus.aliases` gives two names for the only object. |
+| TLP 3.2–3.203 | Distinct references guarantee every object can be named. | Unprovable from distinctness alone | `Tractatus.unnamed_object` leaves one of two objects unnamed. |
+| TLP 3.203 | Substitution at a fixed source position preserves truth in every network exactly for names of the same object. | Proved | `Tractatus.substitution_iff` |
+| TLP 3.2 | Can every proposition be analyzed into simple signs? | Open | The model starts with already analyzed pairs. |
 | PI-65–67 | Pairwise overlap forces a common trait for two members. | Proved | `Family.two_members` |
 | PI-65–67 | Pairwise overlap forces a common trait for three members. | Unprovable from this assumption | `Family.converse_fails` refutes the implication using three games. |
 | PI-65–67 | Which traits matter to the ordinary concept of a game? | Open | The example fixes its vocabulary in advance. |
@@ -70,6 +74,11 @@ All names live in the `Wittgenstein` namespace.
 | TLP 3.13 | `Tractatus.same_truth_conditions` | Agreement across all worlds is equivalent to equality of projected pairs. |
 | TLP 3.14 | `Tractatus.reversal_iff` | Reversal preserves truth in every world exactly when both signs name the same object. |
 | TLP 3.11–3.12 | `Tractatus.key_changes_truth` | Two keys give opposite verdicts on one written sign in one directed network. |
+| TLP 3.203 | `Tractatus.substitution_iff` | Holding the destination fixed, agreement across all worlds characterizes shared reference. |
+| TLP 3.2 | `Tractatus.recover_pair_iff` | Projection of pairs is injective exactly when the key is injective. |
+| TLP 3.2 | `Tractatus.express_all_iff` | Projection of pairs is surjective exactly when the key is surjective. |
+| TLP 3.203 | `Tractatus.aliases` | Two names can cover one object without distinct references. |
+| TLP 3.203 | `Tractatus.unnamed_object` | One name can leave a second object unnamed without introducing aliases. |
 | PI-65–67 | `Family.common_implies_overlap` | One common feature witnesses every pair’s overlap. |
 | PI-65–67 | `Family.two_members` | The single pair of distinct Boolean members exhausts the group. |
 | PI-65–67 | `Family.games_overlap` | Each pair in the example shares a listed trait. |
@@ -103,6 +112,8 @@ All names live in the `Wittgenstein` namespace.
 | PI-293 | `Beetle.same_report` | Changing the first object from 0 to 1 preserves both reports while breaking equality with the second object. |
 
 ## Where the assumptions matter
+
+- **Names.** We take each endpoint as a simple sign. A total function supplies one object per name. The model allows repeated names and self-links, so the pair (x, x) can test coverage of x. The two counterexamples test consequences of this minimal assumption. They leave open whether Wittgenstein would admit aliases in a fully analyzed language.
 
 - **Projection.** The sign is an ordered pair of names. The key may assign different names to the same object. The arrow always asserts a directed link. Worlds allow all binary relations, including asymmetric ones. Restricting worlds to symmetric networks would make the two directions agree even for distinct stations. We compare truth conditions and leave broader theories of meaning open.
 

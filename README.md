@@ -6,7 +6,7 @@ A pupil writes **0, 2, 4, …, 1000, 1004**. Did they make a mistake?
 
 This project studies that question through Ludwig Wittgenstein’s *Philosophical Investigations* (PI), §§185 and 201–202. The first nine theorems compare two models. In the first, any function matching the examples is admissible. In the second, the exercise requires adding two at each step. The pupil’s answer fits the earlier examples and fails the exercise.
 
-The library contains 55 public theorems across fourteen modules covering *Tractatus Logico-Philosophicus* (TLP) 1–3.14 and PI §§65–67, 185, 201–202, 258, 265, 270 and 293.
+The library contains 60 public theorems across fifteen modules covering *Tractatus Logico-Philosophicus* (TLP) 1–3.203 and PI §§65–67, 185, 201–202, 258, 265, 270 and 293.
 
 ## Proof status
 
@@ -79,6 +79,13 @@ flowchart TD
     STC --> REV["reversal_iff"]
     AR["arrow"] --> KC["key_changes_truth"]
   end
+  subgraph Names["TLP 3.2–3.203 · Names and objects"]
+    STC --> SUB["substitution_iff"]
+    PR --> REC["recover_pair_iff"]
+    PR --> ALLN["express_all_iff"]
+    NK["DistinctReferences and NamesAll"] --> ALI["aliases"]
+    NK --> UNN["unnamed_object"]
+  end
   subgraph Family["PI §§65–67 · Family resemblance"]
     C1["Common and PairwiseOverlap"] --> C2["common_implies_overlap"]
     C1 --> C3["two_members"]
@@ -143,6 +150,7 @@ flowchart TD
 | [Truth](Wittgenstein/Tractatus/Truth.lean) | TLP 2.21–2.225 · disagreement and the blank picture |
 | [Thought](Wittgenstein/Tractatus/Thought.lean) | TLP 3–3.03 · possibility and the limits of picturing |
 | [Projection](Wittgenstein/Tractatus/Projection.lean) | TLP 3.1–3.14 · sign order, interpretation and truth conditions |
+| [Names](Wittgenstein/Tractatus/Names.lean) | TLP 3.2–3.203 · substitution, aliases and unnamed objects |
 | [FamilyResemblance](Wittgenstein/Investigations/FamilyResemblance.lean) | PI-65–67 · shared traits and pairwise overlap |
 | [RuleFollowing](Wittgenstein/Investigations/RuleFollowing.lean) | PI-185 · finite evidence and a universal recurrence |
 | [Interpretation](Wittgenstein/Investigations/Interpretation.lean) | PI-201 · competing interpretations of one record |
@@ -229,6 +237,20 @@ Changing just the key reverses the claim. Reversing the written order as well re
 
 **Proved** — two interpreted signs agree in every modeled world exactly when they pick out the same ordered pair. If they differ, a network containing only the first link distinguishes them. A two-way service can make both directions true today without giving them the same truth conditions.
 
+## Can we recover the names from the stations?
+
+Suppose each letter on the map names exactly one station. Can we express every ordered pair of stations? Can we recover the original letters from the pair they name? The answers can differ.
+
+| Stations | Key | Every pair expressible? | Original letters recoverable for every written pair? |
+| --- | --- | --- | --- |
+| North | A and B both name North | Yes | No |
+| North and South | Only A, naming North | No | Yes |
+| North and South | A names North, B names South | Yes | Yes |
+
+Lean proves that **coverage** requires every station to have a name. **Recovery** requires distinct letters to name distinct stations. Both results assume a fixed key and allow a station to occur at both ends of a link.
+
+There is also a test for aliases. Keep the destination fixed and substitute B for A in the departure position. The truth value stays the same in every possible network exactly when A and B name the same station.
+
 ## Can a diary check itself?
 
 In PI §258 a diarist writes **S** when a sensation seems to recur. Suppose we check the entries against a separate record that only the diarist can read.
@@ -296,4 +318,4 @@ The race and puzzle share a clock, the puzzle and duel share a board, and the du
 
 ## Further questions
 
-How should we choose which similarities matter in a particular practice? Other topics include the analysis of propositions into names (*Tractatus* 3.2–3.203) and hinge propositions (*On Certainty* §341).
+How should we choose which similarities matter in a particular practice? Other topics include the uniqueness of complete analysis (*Tractatus* 3.25) and hinge propositions (*On Certainty* §341).

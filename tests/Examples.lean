@@ -152,3 +152,20 @@ example : ¬ (∀ w : World (Bool × Bool), Fact (readThrough w id) (false,true)
   fun h => Bool.false_ne_true ((reversal_iff id false true).mp h)
 #print axioms same_truth_conditions
 end SignExamples
+
+namespace NameExamples
+open Wittgenstein.Tractatus
+example : ∀ w : World (Unit × Unit),
+    Fact (readThrough w (fun _ : Bool => ())) (false,true) ↔
+    Fact (readThrough w (fun _ : Bool => ())) (true,true) :=
+  (substitution_iff _ _ _ _).mpr rfl
+
+example : ∀ m n : Bool × Bool, project id m = project id n → m = n :=
+  (recover_pair_iff id).mpr (fun _ _ h => h)
+
+example : ¬ ∃ m, project (fun _ : Unit => false) m = (false,true) := by
+  rintro ⟨m,h⟩
+  exact Bool.false_ne_true (congrArg Prod.snd h)
+#print axioms recover_pair_iff
+#print axioms express_all_iff
+end NameExamples
