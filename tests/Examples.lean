@@ -14,3 +14,10 @@ example : ∃ g, Fits [(0, 0), (1, 2)] g ∧ g 2 = 42 := by
 #print axioms infinitely_many_rules
 #print axioms plus_two_unique
 #print axioms endorsement_suffices_iff
+
+open Wittgenstein.Diary
+example : (sample 0).writes 1 ∧ ¬ (sample 0).record 1 := by simp [sample]
+example : ¬ (sample 1).canRead 2 := by simp [sample]
+example : ¬ Mistake (sign (sample 1).writes) (sign (sample 1).record) :=
+  private_pair.2.2.2.2
+#print axioms no_entries_only_test

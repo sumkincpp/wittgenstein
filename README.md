@@ -2,7 +2,7 @@
 
 A pupil writes **0, 2, 4, …, 1000, 1004**. Did they make a mistake?
 
-This project studies that question through Ludwig Wittgenstein’s *Philosophical Investigations* (PI), §§185 and 201–202. Lean checks nine public theorems about two models. In the first, any function matching the examples is admissible. In the second, the exercise requires adding two at each step. The pupil’s answer fits the earlier examples and fails the exercise.
+This project studies that question through Ludwig Wittgenstein’s *Philosophical Investigations* (PI), §§185 and 201–202. The first nine theorems compare two models. In the first, any function matching the examples is admissible. In the second, the exercise requires adding two at each step. The pupil’s answer fits the earlier examples and fails the exercise.
 
 ## Try it
 
@@ -27,7 +27,7 @@ example : learner 1000 1004 ∧ ¬ addTwo 1000 1004 :=
 
 ## Proof dependencies
 
-Arrows point from a premise, definition or result to a use of it. The two branches use different inputs. In the sequence model, 500 is the index of 1000. In the exercise model, 1000 itself is the current number.
+Arrows point from a premise, definition or result to a use of it. The sequence and judgment branches use different inputs. In the sequence model, 500 is the index of 1000. In the exercise model, 1000 itself is the current number.
 
 ```mermaid
 flowchart TD
@@ -45,6 +45,13 @@ flowchart TD
     T --> L["learner_can_err"]
     M --> L
   end
+  subgraph Diary["PI §258 · Diary"]
+    P --> H["impression_alone"]
+    M --> R2["record_error_iff"]
+    R2 --> Q["private_pair"]
+    H --> Q
+    Q --> N["no_entries_only_test"]
+  end
 ```
 
 ## Repository map
@@ -55,11 +62,23 @@ flowchart TD
 | [RuleFollowing](Wittgenstein/Investigations/RuleFollowing.lean) | PI-185 · finite evidence and a universal recurrence |
 | [Interpretation](Wittgenstein/Investigations/Interpretation.lean) | PI-201 · competing interpretations of one record |
 | [Correctness](Wittgenstein/Investigations/Correctness.lean) | PI-202 · endorsement, error and the pupil example |
+| [PrivateLanguage](Wittgenstein/Investigations/PrivateLanguage.lean) | PI-258 · private access and the limits of checking entries |
 | [Research notes](docs/research.md) | Theorem index, assumptions, sources and contribution format |
 | [Continuous integration](.github/workflows/lean.yml) | Build and check examples on pushes and pull requests |
 
-## Open question
+## Can a diary check itself?
 
-PI §258 describes a diarist recording a sensation with a sign. Does a private record provide a criterion for using that sign correctly? Our result about self-approval applies when endorsement itself settles correctness. Privacy alone does not appear in that premise.
+In PI §258 a diarist writes **S** when a sensation seems to recur. Suppose we check the entries against a separate record that only the diarist can read.
 
-The next investigation will compare a diarist relying on a present impression with one using a separate record. Later topics include family resemblance (PI §65), picture theory (*Tractatus* 2.1) and hinge propositions (*On Certainty* §341).
+| Case | Days marked S | Days the record allows S | Mistaken entry |
+| --- | --- | --- | --- |
+| A | 0 and 1 | 0 | Day 1 |
+| B | 0 and 1 | 0 and 1 | None |
+
+A test that sees only the written entries gets identical input in both cases. It must give the same verdict twice, so it fails at least once. Lean proves this for every such test in `Diary.no_entries_only_test`.
+
+**Limit of the result.** The model stipulates what the record allows. It leaves open how a diarist could establish that a sensation is the same one as before. Restricting access to a record captures only one sense of privacy.
+
+## Further questions
+
+Next, PI §265 asks what a second appeal to memory can contribute to a check. Later topics include family resemblance (PI §65), picture theory (*Tractatus* 2.1) and hinge propositions (*On Certainty* §341).

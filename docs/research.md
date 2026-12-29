@@ -17,12 +17,17 @@ All names live in the `Wittgenstein` namespace.
 | PI-202 | `agrees_before_threshold` | The pupil and exercise accept exactly the same answers below 1000. |
 | PI-202 | `correction_at_1000` | The pupil accepts 1004. The exercise rejects it and accepts 1002. |
 | PI-202 | `learner_can_err` | The threshold case witnesses an endorsed incorrect answer. |
+| PI-258 | `Diary.impression_alone` | Checking entries against themselves excludes mistaken endorsements. |
+| PI-258 | `Diary.record_error_iff` | An error occurs exactly when S appears on a day the comparison record excludes. Omissions do not count. |
+| PI-258 | `Diary.private_pair` | Two owner-only records give different verdicts on the same entries. |
+| PI-258 | `Diary.no_entries_only_test` | No predicate of the entries alone detects errors correctly for every owner-only record. |
 
 ## Where the assumptions matter
 
 - **Admissible rules.** We allow all total functions on natural numbers. A restricted family can behave differently. For instance, within the family f(n) = n + c, a single observation at zero fixes c.
 - **Consistency.** Recording both (1, 2) and (1, 4) makes the record impossible for a function to fit. This explains the existence premise in the infinitude result.
 - **Error.** The model counts accepting a wrong answer. It leaves out failing to recognize a right answer. We supply the standard of addition explicitly. Its authority and social origin remain open.
+- **Privacy.** Reader 0 alone has access. The comparison record may vary independently of the entries. A test given the record as well can use `Diary.record_error_iff`. The proof leaves the reliability of that record unspecified. It makes no claim that a language intelligible only to its speaker is possible or impossible.
 - **Logical foundations.** There are no project-specific axioms. The example file uses `#print axioms` to distinguish Lean’s logical dependencies from assumptions stated in theorem signatures.
 
 ## Adding an argument
