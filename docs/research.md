@@ -37,6 +37,9 @@ The status applies to the claim in its row. A counterexample refutes a universal
 | TLP 3.3 | With two or more objects, full truth conditions fix exactly the references of names used. | Proved | `Tractatus.reference_iff_occurs` allows arbitrary naming keys. |
 | TLP 3.3 | Knowing every arrow’s truth value in one world determines the key. | Unprovable from this evidence | `Tractatus.one_world_fails` swaps two stations without changing any verdict. |
 | TLP 3.3 | Only propositions have sense and only in them do names have meaning. | Open | The model grants names references and assigns truth conditions to whole arrows by construction. |
+| TLP 3.31–3.318 | A single written instance identifies which positions vary. | Unprovable from a single instance in general | `Tractatus.one_instance_ambiguous` gives two patterns sharing a loop but differing elsewhere. |
+| TLP 3.31–3.318 | Repeated occurrences of the same variable generate precisely written loops in the two-slot pattern. | Proved | `Tractatus.repeated_iff` |
+| TLP 3.318 | Does the one-variable model extend to all propositional forms? | Open | Only two positions and one variable are modeled. |
 | PI-65–67 | Pairwise overlap forces a common trait for two members. | Proved | `Family.two_members` |
 | PI-65–67 | Pairwise overlap forces a common trait for three members. | Unprovable from this assumption | `Family.converse_fails` refutes the implication using three games. |
 | PI-65–67 | Which traits matter to the ordinary concept of a game? | Open | The example fixes its vocabulary in advance. |
@@ -95,6 +98,11 @@ All names live in the `Wittgenstein` namespace.
 | TLP 3.3 | `Tractatus.unused_can_vary` | Two distinct objects permit different assignments to an unused name with no change in truth conditions. |
 | TLP 3.3 | `Tractatus.reference_iff_occurs` | Occurrence characterizes recoverability when the domain has at least two objects. |
 | TLP 3.3 | `Tractatus.one_world_fails` | Identity and exchange agree on all arrow verdicts in the symmetric two-station network. |
+| TLP 3.31–3.318 | `Tractatus.fixed_target_iff` | With a variable source, the fixed destination characterizes the range. |
+| TLP 3.31–3.318 | `Tractatus.repeated_iff` | A repeated variable generates exactly pairs of identical names. |
+| TLP 3.31–3.318 | `Tractatus.one_instance_ambiguous` | Given two distinct names, the two patterns overlap but have different ranges. |
+| TLP 3.31–3.318 | `Tractatus.substitution_commutes` | Projecting a substituted pair agrees with composing substitution and interpretation. |
+| TLP 3.31–3.318 | `Tractatus.repeated_truth_iff` | Two loop instances agree across all worlds exactly when their names share a referent. |
 | PI-65–67 | `Family.common_implies_overlap` | One common feature witnesses every pair’s overlap. |
 | PI-65–67 | `Family.two_members` | The single pair of distinct Boolean members exhausts the group. |
 | PI-65–67 | `Family.games_overlap` | Each pair in the example shares a listed trait. |
@@ -128,6 +136,8 @@ All names live in the `Wittgenstein` namespace.
 | PI-293 | `Beetle.same_report` | Changing the first object from 0 to 1 preserves both reports while breaking equality with the second object. |
 
 ## Where the assumptions matter
+
+- **Expressions.** A pattern has two ordered positions. Each holds a fixed name or the same variable. Substitutions range over names, including aliases. The model fixes the arrow relation and permits loops. No claim about all higher-order variables follows.
 
 - **Context.** We compare keys against the same labeled objects in every possible directed network. This assumes much more information than observed truth values. Keys can assign multiple names to one object. If a key had to be a bijection, the last unused name might be forced by elimination. The single-object test in `ContextExamples` shows why the domain size matters.
 

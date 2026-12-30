@@ -6,7 +6,9 @@ A pupil writes **0, 2, 4, …, 1000, 1004**. Did they make a mistake?
 
 This project studies that question through Ludwig Wittgenstein’s *Philosophical Investigations* (PI), §§185 and 201–202. The first nine theorems compare two models. In the first, any function matching the examples is admissible. In the second, the exercise requires adding two at each step. The pupil’s answer fits the earlier examples and fails the exercise.
 
-The library contains 69 public theorems across seventeen modules covering *Tractatus Logico-Philosophicus* (TLP) 1–3.3 and PI §§65–67, 185, 201–202, 258, 265, 270 and 293.
+The library contains 74 public theorems across eighteen modules on selected passages from *Tractatus Logico-Philosophicus* (TLP) 1–3.318 and PI §§65–67, 185, 201–202, 258, 265, 270 and 293.
+
+See the [roadmap](docs/roadmap.md) for coverage, gaps and next steps.
 
 ## Proof status
 
@@ -101,6 +103,15 @@ flowchart TD
     UV --> RO
     LN["line"] --> OW["one_world_fails"]
   end
+  subgraph Expressions["TLP 3.31–3.318 · Substitution"]
+    PR --> INS["instantiate"]
+    INS --> FT["fixed_target_iff"]
+    INS --> RP["repeated_iff"]
+    FT --> OI["one_instance_ambiguous"]
+    RP --> OI
+    INS --> SC["substitution_commutes"]
+    STC --> RT["repeated_truth_iff"]
+  end
   subgraph Family["PI §§65–67 · Family resemblance"]
     C1["Common and PairwiseOverlap"] --> C2["common_implies_overlap"]
     C1 --> C3["two_members"]
@@ -168,6 +179,7 @@ flowchart TD
 | [Names](Wittgenstein/Tractatus/Names.lean) | TLP 3.2–3.203 · substitution, aliases and unnamed objects |
 | [Analysis](Wittgenstein/Tractatus/Analysis.lean) | TLP 3.25 · uniqueness and the limits of positive conjunctions |
 | [Context](Wittgenstein/Tractatus/Context.lean) | TLP 3.3 · recovering reference from propositions |
+| [Expressions](Wittgenstein/Tractatus/Expressions.lean) | TLP 3.31–3.318 · variables and substitution |
 | [FamilyResemblance](Wittgenstein/Investigations/FamilyResemblance.lean) | PI-65–67 · shared traits and pairwise overlap |
 | [RuleFollowing](Wittgenstein/Investigations/RuleFollowing.lean) | PI-185 · finite evidence and a universal recurrence |
 | [Interpretation](Wittgenstein/Investigations/Interpretation.lean) | PI-201 · competing interpretations of one record |
@@ -297,6 +309,19 @@ Suppose the only inscription is A → B. We want to know which stations A, B and
 
 **Open** — does a name have meaning only in a proposition? Our model assigns objects to names in advance. It tests how much of that assignment we can recover. Only complete arrows receive truth values by definition.
 
+## Can one example reveal the variable?
+
+Suppose a route diagram shows **B → B**. Which part can we vary? Try replacing x with each of two names.
+
+| Pattern | x = A | x = B |
+| --- | --- | --- |
+| x → B | A → B | B → B |
+| x → x | A → A | B → B |
+
+**Unprovable from the example alone** — which pattern produced B → B. Lean verifies that the first pattern generates exactly the arrows ending at B. The second generates exactly the written loops because both occurrences of x receive the same name.
+
+Two different written loops can still describe the same route. They agree in every modeled network exactly when their names designate the same station.
+
 ## Can a diary check itself?
 
 In PI §258 a diarist writes **S** when a sensation seems to recur. Suppose we check the entries against a separate record that only the diarist can read.
@@ -362,6 +387,6 @@ The race and puzzle share a clock, the puzzle and duel share a board, and the du
 
 **Unprovable from pairwise overlap** — one of the listed traits belongs to every game. The choice of traits matters. Adding “has rules” as a fourth trait shared by all three would change the answer.
 
-## Further questions
+## What remains?
 
-How should we choose which similarities matter in a particular practice? Other topics include expressions and variables (*Tractatus* 3.31–3.318) and hinge propositions (*On Certainty* §341).
+The [roadmap](docs/roadmap.md) separates planned models from open philosophical questions. Next is the distinction between signs and symbols in TLP 3.32–3.328.

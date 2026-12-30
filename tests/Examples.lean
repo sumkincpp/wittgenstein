@@ -209,3 +209,17 @@ example (f g : Nat → Unit) : f 2 = g 2 := by
   rfl
 #print axioms reference_iff_occurs
 end ContextExamples
+
+namespace ExpressionExamples
+open Wittgenstein.Tractatus Slot
+example : Generates (variableName, fixed true) (false,true) :=
+  (fixed_target_iff _ _).mpr rfl
+example : ¬ Generates (variableName, variableName) (false,true) :=
+  (one_instance_ambiguous false true (by decide)).2.2.2
+-- Different written loops can project to the same loop under aliases.
+example : ∀ w : World (Unit × Unit),
+    Fact (readThrough w (fun _ : Bool => ())) (false,false) ↔
+    Fact (readThrough w (fun _ : Bool => ())) (true,true) :=
+  (repeated_truth_iff (fun _ : Bool => ()) false true).mpr rfl
+#print axioms one_instance_ambiguous
+end ExpressionExamples

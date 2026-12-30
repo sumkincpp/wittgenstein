@@ -13,3 +13,4 @@ import Wittgenstein.Tractatus.Projection
 import Wittgenstein.Tractatus.Names
 import Wittgenstein.Tractatus.Analysis
 import Wittgenstein.Tractatus.Context
+import Wittgenstein.Tractatus.Expressions
