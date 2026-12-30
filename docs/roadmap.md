@@ -4,8 +4,8 @@ The library checks selected mathematical readings. The highest proposition numbe
 
 | Work | Current models | Remaining work |
 | --- | --- | --- |
-| *Tractatus* | 48 public theorems in 10 modules on selected passages through 3.318 | Fill earlier gaps, then develop signs, logic and the limits of representation. |
-| *Philosophical Investigations* | 26 public theorems in 8 modules on family resemblance, rule-following and private criteria | Language games, meaning as use, training and the role of shared practice. |
+| *Tractatus* | 43 public theorems in 10 modules on selected passages through 3.318 | Fill earlier gaps, then develop signs, logic and the limits of representation. |
+| *Philosophical Investigations* | 31 public theorems in 8 modules on family resemblance, rule-following and private criteria | Language games, meaning as use, training and the role of shared practice. |
 | *On Certainty* | No modules yet | Start with §§341–343 and ask what a particular inquiry must hold fixed for doubt to work. |
 
 ## Proposed sequence
